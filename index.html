@@ -3,28 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0d5bd7">
+<meta name="theme-color" content="#2f7d32">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <!--APP-->
-<title>Obyekt chizmasi</title>
+<title>Landshaft chizmasi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a site tool for builders, as plain as a tape measure
-   IDEA a drafting sheet: ruled grid, ink walls, red dimension strings with slash ticks
-   PICTURE the live plan itself, filling the screen, every wall dimensioned
-   COLOUR paper white / blueprint navy at night, ink, dimension red, one working blue
+/* VOICE work: a site tool for landscape designers, plain as a tape measure
+   IDEA a garden survey sheet: dashed fence line, stippled lawn, scalloped tree crowns, red dimension strings
+   PICTURE the live site plan filling the screen, every boundary side dimensioned
+   COLOUR paper white / deep night green, ink, dimension red, leaf green as the working colour
    TYPE Barlow Condensed for figures + Inter for the interface
-   LAYOUT phone: bar, plan, big wall-entry pad, fold-up sheet, 4 big buttons; laptop: plan left, sheet right */
+   LAYOUT phone: bar, plan, big entry pad when drawing, fold-up sheet, 4 big buttons; laptop: plan left, sheet right */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e2846);--panel:light-dark(#f2f5f8,#123257);--line:light-dark(#d3dce5,#2a5280);
---ink:light-dark(#141d27,#f1f5fa);--muted:light-dark(#566472,#a8bed5);
---grid:light-dark(#e9f0f7,#14365c);--gridM:light-dark(#cddcec,#21497a);
---dim:light-dark(#c4321a,#ffd35c);--acc:light-dark(#0d5bd7,#72c4ff);--accInk:light-dark(#ffffff,#06213a);
---soft:light-dark(#e3edfc,#1b4573);--fill:light-dark(rgba(13,91,215,.05),rgba(114,196,255,.07));--fillOn:light-dark(rgba(13,91,215,.14),rgba(114,196,255,.18));
+--bg:light-dark(#ffffff,#0f2419);--panel:light-dark(#f3f6f1,#15301f);--line:light-dark(#d5ddd2,#2b4d36);
+--ink:light-dark(#17201a,#eef5ef);--muted:light-dark(#56645a,#a9c3b0);
+--grid:light-dark(#edf2ea,#16301f);--gridM:light-dark(#d6e2d1,#24452f);
+--dim:light-dark(#c4321a,#ffd35c);--acc:light-dark(#2f7d32,#7fd47f);--accInk:light-dark(#ffffff,#0b2412);
+--soft:light-dark(#e4f1e2,#1f4a2b);
+--kPlot:light-dark(rgba(120,160,70,.05),rgba(127,212,127,.05));
+--lawn:light-dark(#d9efc2,#2d5a2b);--lawnDot:light-dark(#8cc265,#5e9a4f);
+--bed:light-dark(#f4dccb,#5e3d31);--bedDot:light-dark(#d9567a,#ff8fb0);
+--path:light-dark(#efe6d3,#4f4636);--pave:light-dark(#dfe0da,#3c4246);--paveLn:light-dark(#b9bbb2,#5c646a);
+--pond:light-dark(#c4e3f7,#1f5277);--house:light-dark(#d6dade,#384757);
+--tree:light-dark(#a6d684,#3d7a38);--treeLn:light-dark(#4e8f35,#9bd98a);--shrub:light-dark(#77b95f,#2f6a2c);
 --red:light-dark(#bf2a18,#ff8f7d);
 --ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--num:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -44,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #hint{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:10px;max-width:calc(100% - 24px);pointer-events:none;font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:5px 10px;border-radius:8px;border:1px solid var(--line)}
 #empty{position:absolute;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
-.card{pointer-events:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(430px,100%);box-shadow:0 8px 30px rgba(10,30,60,.10)}
+.card{pointer-events:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(430px,100%);box-shadow:0 8px 30px rgba(10,40,20,.10)}
 .card h2{font-size:22px;line-height:1.2;margin:0 0 4px}
 .card p{margin:0 0 6px;color:var(--muted);font-size:14px}
 .opt{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;text-align:left;width:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);margin:10px 0 0}
@@ -53,13 +59,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt b{display:block;font-size:17px}
 .opt span{display:block;font-size:14px;color:var(--muted)}
 .opt svg{width:60px;height:48px}
+.kg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ki{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:14px;font-weight:600;text-align:center;line-height:1.2}
+.ki:hover{border-color:var(--acc)}.ki:active{background:var(--soft)}
+.ki svg{width:44px;height:36px}
 #wiz{grid-area:wiz;background:var(--panel);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
 .wq{font-weight:700;font-size:17px;text-align:center}
 .wsub{font-size:13px;color:var(--muted);text-align:center;margin:2px 0 10px;min-height:19px}
-.cross{display:grid;grid-template-columns:76px minmax(0,170px) 76px;grid-template-rows:58px 58px 58px;gap:6px;justify-content:center}
-.db{border:1.5px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;font-weight:600;line-height:1.1}
+.cross{display:grid;grid-template-columns:64px minmax(0,160px) 64px;grid-template-rows:54px 58px 54px;gap:6px;justify-content:center}
+.db{border:1.5px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--acc);display:grid;place-items:center}
 .db:active{background:var(--acc);color:var(--accInk)}
-.up{grid-column:2;grid-row:1}.lf{grid-column:1;grid-row:2}.rt{grid-column:3;grid-row:2}.dn{grid-column:2;grid-row:3}
+.db.dg{border-style:dashed}
 .lenf{grid-column:2;grid-row:2;display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding-right:10px}
 .lenf input{border:0;background:none;height:100%;width:100%;font:700 30px var(--num);text-align:center;padding:0 4px;min-height:0;box-shadow:none}
 .lenf input:focus{outline:none;box-shadow:none}.lenf:focus-within{border-color:var(--acc)}
@@ -69,39 +79,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover{border-color:var(--acc)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .btn.dang{color:var(--red)}
+.btn.link{border:0;background:none;color:var(--acc);padding:0 4px;white-space:normal;text-align:left}
 .btn:disabled{opacity:.45;cursor:default}
 #side{grid-area:side;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-#sheetHead{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px;min-height:44px}
-.chev{transition:transform .2s;color:var(--muted)}
+#sheetHead{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px;min-height:44px;text-align:left;gap:8px}
+.chev{transition:transform .2s;color:var(--muted);flex:none}
 #side.open .chev{transform:rotate(180deg)}
 #sheet{display:none;max-height:42svh;overflow:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
 #side.open #sheet{display:block}
 #tools{grid-area:tools;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg)}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;background:none;border:0;border-radius:12px;font-size:13px;color:var(--muted);min-height:52px}
 .tb:disabled{opacity:.35}
-.tb.add{flex-direction:row;white-space:nowrap;gap:6px;background:var(--acc);color:var(--accInk);font-size:15px;font-weight:700}
+.tb.add{flex-direction:row;gap:6px;background:var(--acc);color:var(--accInk);font-size:16px;font-weight:700;white-space:nowrap}
 .f{display:grid;gap:4px;margin:10px 0}
 .f span{font-size:13px;color:var(--muted)}
 input,select{font:16px var(--ui);min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
-.big input{font:700 24px var(--num);min-height:52px}
+.big input{font:700 22px var(--num)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .two .f{margin:6px 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .row.end{justify-content:flex-end}
 .note{font-size:13px;color:var(--muted);margin:6px 0}
 h3{font-size:18px;margin:4px 0 6px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px;margin:8px 0}
 .st{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .st small{display:block;font-size:13px;color:var(--muted)}
 .st b{font:700 22px/1.1 var(--num);white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
 th{font-weight:500;color:var(--muted);text-align:left;font-size:13px;padding:6px 4px;border-bottom:1px solid var(--line)}
-td{padding:9px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
 td.n,th.n{text-align:right;font-family:var(--num);font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
-tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
 tfoot td{font-weight:700;border-bottom:0}
-.ov{position:fixed;inset:0;background:rgba(4,14,28,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.ov{position:fixed;inset:0;background:rgba(4,20,10,.5);display:grid;place-items:center;padding:16px;z-index:20}
 .box{background:var(--bg);color:var(--ink);border-radius:16px;width:min(460px,100%);max-height:88svh;overflow:auto;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .box.wide{width:min(760px,100%)}
 .pl{display:grid;gap:6px;margin:10px 0}
@@ -121,34 +132,38 @@ tfoot td{font-weight:700;border-bottom:0}
 <body>
 <div id="app">
  <header id="top">
-  <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#c4321a"/><path d="M8 22h18M8 18v8M26 18v8M6 24l4-4M24 24l4-4" stroke="#fff" stroke-width="2" fill="none"/><path d="M9 13h9V8" stroke="#fff" stroke-width="2.4" fill="none"/></svg>
+  <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="#2f7d32"/><path d="M7 25h20M7 21v8M27 21v8" stroke="#fff" stroke-width="2" fill="none"/><circle cx="17" cy="12" r="6" fill="#bfe8a6"/><path d="M17 12v7" stroke="#fff" stroke-width="2"/></svg>
   <button class="proj" id="projBtn" title="Obyektlar"><b id="projName"></b><span id="projMeta"></span></button>
-  <select id="unit" aria-label="O'lchov birligi"><option value="mm">mm</option><option value="sm">sm</option><option value="m">m</option></select>
+  <select id="unit" aria-label="O'lchov birligi"><option value="m">m</option><option value="sm">sm</option><option value="mm">mm</option></select>
   <button class="btn pri" id="expBtn">Eksport</button>
  </header>
  <main id="stage"><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg><div id="hint" hidden></div>
-  <div id="empty" hidden><div class="card"><h2>Birinchi xonani chizing</h2><p>Qaysi usul qulay bo'lsa, shuni tanlang.</p><div class="opts"></div></div></div>
+  <div id="empty" hidden><div class="card"><h2>Uchastka chegarasini chizing</h2><p>Avval uchastka, keyin daraxt, maysazor, yo'laklar qo'shiladi.</p><div class="opts"></div></div></div>
  </main>
  <div id="wiz" hidden>
-  <div class="wq" id="wizStep">1-devor</div>
-  <div class="wsub" id="wizSub">Uzunligini yozing va qaysi tomonga ketishini bosing</div>
+  <div class="wq" id="wizStep">1-tomon</div>
+  <div class="wsub" id="wizSub"></div>
   <div class="cross">
-   <button class="db up" data-dir="0,-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Tepaga</button>
-   <button class="db lf" data-dir="-1,0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Chapga</button>
-   <label class="lenf"><input id="lenIn" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done" aria-label="Devor uzunligi"><span id="lenU">mm</span></label>
-   <button class="db rt" data-dir="1,0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>O'ngga</button>
-   <button class="db dn" data-dir="0,1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Pastga</button>
+   <button class="db dg" data-dir="-1,-1" aria-label="Chap-tepa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 18L6 6M6 14V6h8"/></svg></button>
+   <button class="db" data-dir="0,-1" aria-label="Tepaga"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+   <button class="db dg" data-dir="1,-1" aria-label="O'ng-tepa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M10 6h8v8"/></svg></button>
+   <button class="db" data-dir="-1,0" aria-label="Chapga"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+   <label class="lenf"><input id="lenIn" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done" aria-label="Uzunlik"><span id="lenU">m</span></label>
+   <button class="db" data-dir="1,0" aria-label="O'ngga"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <button class="db dg" data-dir="-1,1" aria-label="Chap-past"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 10v8h8"/></svg></button>
+   <button class="db" data-dir="0,1" aria-label="Pastga"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+   <button class="db dg" data-dir="1,1" aria-label="O'ng-past"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 10v8h-8"/></svg></button>
   </div>
-  <div class="wact"><button class="btn" id="wBack">↶ Oxirgi devorni o'chirish</button><button class="btn pri" id="wClose">Xonani yopish</button><button class="btn dang" id="wCancel">Bekor</button></div>
+  <div class="wact"><button class="btn" id="wBack">↶ Oxirgisini o'chirish</button><button class="btn pri" id="wClose">Yopish</button><button class="btn dang" id="wCancel">Bekor</button></div>
  </div>
  <aside id="side">
-  <button id="sheetHead"><span id="sheetTitle">Xonalar</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button id="sheetHead"><span id="sheetTitle">Hisob</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
   <div id="sheet"></div>
  </aside>
  <nav id="tools">
-  <button class="tb add" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>Xona qo'shish</button>
+  <button class="tb add" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>Qo'shish</button>
   <button class="tb" id="undoBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Orqaga</button>
-  <button class="tb" id="noteBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Izoh</button>
+  <button class="tb" id="sumBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Hisob</button>
   <button class="tb" id="fitBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Butun</button>
  </nav>
 </div>
@@ -164,11 +179,17 @@ tfoot td{font-weight:700;border-bottom:0}
 (()=>{
 const $=s=>document.querySelector(s);
 const svg=$('#cv'),stage=$('#stage');
-const LS='chizma.v2';
+const LS='landshaft.v1';
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=(name,addr,unit)=>({id:uid(),name:name||'Yangi obyekt',addr:addr||'',date:today(),unit:unit||'mm',h:2700,shapes:[],ops:[],notes:[]});
+const blank=(name,addr,unit)=>({id:uid(),name:name||'Yangi uchastka',addr:addr||'',date:today(),unit:unit||'m',shapes:[],trees:[],notes:[]});
+
+/* kinds: default size in mm */
+const K={plot:{t:'Uchastka'},house:{t:'Uy / bino',w:10000,h:8000},lawn:{t:'Maysazor',w:6000,h:4000},bed:{t:'Gulzor',w:2000,h:1000},
+ path:{t:'Yo\'lak',w:1200,h:8000},paving:{t:'Tosh maydoncha',w:4000,h:4000},pond:{t:'Hovuz',w:3000,h:2000}};
+const ORDER=['plot','lawn','paving','path','pond','bed','house'];
+const SW={lawn:'var(--lawn)',bed:'var(--bed)',path:'var(--path)',paving:'var(--pave)',pond:'var(--pond)',house:'var(--house)'};
 
 /* ---------- data ---------- */
 let store={list:[],cur:null};
@@ -179,66 +200,79 @@ const P=()=>store.list.find(p=>p.id===store.cur)||store.list[0];
 let undoS=[];
 function snap(){undoS.push(JSON.stringify(P()));if(undoS.length>80)undoS.shift()}
 function setProj(o){const i=store.list.findIndex(p=>p.id===store.cur);store.list[i]=o}
-
-/* ---------- state ---------- */
-const S={v:{k:.1,x:0,y:0},drawing:null,sel:null};
+const S={v:{k:.05,x:0,y:0},drawing:null,sel:null};
 
 /* ---------- geometry ---------- */
 const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
-const segs=sh=>{const n=sh.pts.length,r=[];for(let i=0;i<(sh.closed?n:n-1);i++)r.push([sh.pts[i],sh.pts[(i+1)%n]]);return r};
+const segs=sh=>{const n=sh.pts.length,r=[];for(let i=0;i<n;i++)r.push([sh.pts[i],sh.pts[(i+1)%n]]);return r};
 function sarea(pts){let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2}
 function centroid(pts){const a=sarea(pts);if(Math.abs(a)<1)return[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
  let cx=0,cy=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],f=p[0]*q[1]-q[0]*p[1];cx+=(p[0]+q[0])*f;cy+=(p[1]+q[1])*f}return[cx/(6*a),cy/(6*a)]}
 const perim=sh=>segs(sh).reduce((s,[a,b])=>s+len(a,b),0);
+const bbox=pts=>pts.reduce((b,q)=>[Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[0]),Math.max(b[3],q[1])],[1e12,1e12,-1e12,-1e12]);
 function inPoly(w,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>w[1])!==(b[1]>w[1])&&w[0]<(b[0]-a[0])*(w[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function dseg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((px-a[0])*dx+(py-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)}
 function segInfo(sh,i){const sg=segs(sh)[i];if(!sg)return null;const[a,b]=sg,L=len(a,b);if(L<1)return null;
- const dd=[(b[0]-a[0])/L,(b[1]-a[1])/L],sg2=sh.closed&&sarea(sh.pts)<0?-1:1;return{a,b,L,dd,n:[dd[1]*sg2,-dd[0]*sg2]}}
-function opGeom(oi){const p=P(),op=p.ops[oi],sh=op&&p.shapes[op.s];if(!sh)return null;const g=segInfo(sh,op.i);if(!g)return null;
- const ww=Math.min(op.w,g.L),of=Math.max(0,Math.min(op.off,g.L-ww));
- return{...g,ww,of,a1:[g.a[0]+g.dd[0]*of,g.a[1]+g.dd[1]*of],a2:[g.a[0]+g.dd[0]*(of+ww),g.a[1]+g.dd[1]*(of+ww)]}}
-const roomArea=sh=>sh.closed?Math.abs(sarea(sh.pts)):0;
-function wallArea(si){const p=P(),sh=p.shapes[si];if(!sh.closed)return 0;const o=p.ops.filter(x=>x.s===si).reduce((s,x)=>s+x.w*x.h,0);return Math.max(0,perim(sh)*p.h-o)}
-const same=(a,b)=>Math.abs(a[0]-b[0])<.5&&Math.abs(a[1]-b[1])<.5;
+ const dd=[(b[0]-a[0])/L,(b[1]-a[1])/L],s=sarea(sh.pts)<0?-1:1;return{a,b,L,dd,n:[dd[1]*s,-dd[0]*s]}}
+const area=sh=>Math.abs(sarea(sh.pts));
+const same=(a,b)=>Math.abs(a[0]-b[0])<1&&Math.abs(a[1]-b[1])<1;
+const plot=()=>P().shapes.find(s=>s.kind==='plot');
+function origin(){const pl=plot();if(!pl)return[0,0];const b=bbox(pl.pts);return[b[0],b[1]]}
 
 /* ---------- units ---------- */
-function fmt(mm,u){u=u||P().unit;if(u==='sm')return String(Math.round(mm)/10);if(u==='m')return(mm/1000).toFixed(2);return String(Math.round(mm))}
-function parseLen(s){const n=parseFloat(String(s).replace(',','.'));if(!isFinite(n)||n<=0)return null;const u=P().unit;return u==='sm'?n*10:u==='m'?n*1000:n}
-const m2=a=>(a/1e6).toFixed(2);
+function fmt(mm,u){u=u||P().unit;if(u==='sm')return String(Math.round(mm/10));if(u==='m')return String(parseFloat((mm/1000).toFixed(2)));return String(Math.round(mm))}
+function parseNum(s,allowZero){const n=parseFloat(String(s).replace(',','.'));if(!isFinite(n)||n<0||(!allowZero&&n===0))return null;const u=P().unit;return u==='sm'?n*10:u==='m'?n*1000:n}
+const m2=a=>(a/1e6).toFixed(a<1e8?2:1);
+const sotix=a=>(a/1e8).toFixed(2);
 
 /* ---------- view ---------- */
-const clampK=k=>Math.max(.004,Math.min(4,k));
+const clampK=k=>Math.max(.002,Math.min(3,k));
 const T=q=>[q[0]*S.v.k+S.v.x,q[1]*S.v.k+S.v.y];
 const toW=(x,y)=>[(x-S.v.x)/S.v.k,(y-S.v.y)/S.v.k];
-const step=()=>[10,25,50,100,250,500,1000].find(s=>s*S.v.k>=6)||1000;
+const step=()=>[10,50,100,250,500,1000].find(s=>s*S.v.k>=5)||1000;
 const f1=n=>n.toFixed(1);
 const ln=(p,q,c)=>`<line class="${c}" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`;
 const add=(p,n,d)=>[p[0]+n[0]*d,p[1]+n[1]*d];
 
 function svgCss(c){return `.g{stroke:${c.grid};stroke-width:1}
 .gM{stroke:${c.gridM};stroke-width:1}
-.room{fill:${c.fill}}
-.room.on{fill:${c.fillOn}}
-.wall{fill:none;stroke:${c.ink};stroke-width:4;stroke-linejoin:miter;stroke-linecap:square}
-.gap{stroke:${c.bg};stroke-width:8}
-.op{stroke:${c.ink};stroke-width:1.4;fill:none}
-.op.on,.leaf.on,.arc.on{stroke:${c.acc}}
-.leaf{stroke:${c.ink};stroke-width:2.4}
-.arc{fill:none;stroke:${c.muted};stroke-width:1;stroke-dasharray:4 3}
+.k-plot{fill:${c.kPlot}}
+.fence{fill:none;stroke:${c.ink};stroke-width:2.5;stroke-dasharray:12 4 2 4}
+.k-lawn{fill:url(#pLawn);stroke:${c.lawnDot};stroke-width:1.5}
+.k-bed{fill:url(#pBed);stroke:#a0705a;stroke-width:1.5}
+.k-path{fill:${c.path};stroke:#a89878;stroke-width:1.5}
+.k-paving{fill:url(#pPave);stroke:#8d8f86;stroke-width:1.5}
+.k-pond{fill:${c.pond};stroke:#4b97c9;stroke-width:2}
+.k-house{fill:url(#pHouse);stroke:${c.ink};stroke-width:3}
+.on{stroke:${c.acc}!important;stroke-width:3.5!important}
+.lawnBg{fill:${c.lawn}}
+.lawnDot{fill:${c.lawnDot}}
+.bedBg{fill:${c.bed}}
+.bedDot{fill:${c.bedDot}}
+.paveBg{fill:${c.pave}}
+.paveLn{stroke:${c.paveLn};stroke-width:1;fill:none}
+.houseBg{fill:${c.house}}
+.houseLn{stroke:${c.ink};stroke-opacity:.18;stroke-width:1}
+.tree{fill:${c.tree};fill-opacity:.85;stroke:${c.treeLn};stroke-width:1.5}
+.shrub{fill:${c.shrub};fill-opacity:.9;stroke:${c.treeLn};stroke-width:1.2}
+.trunk{fill:#6b4a2b}
 .dl{stroke:${c.dim};stroke-width:1}
 .dk{stroke:${c.dim};stroke-width:1.7}
 .dt{fill:${c.dim};font:600 15px ${c.num};text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:${c.bg};stroke-width:6px;stroke-linejoin:round}
-.ot{fill:${c.muted};font:500 13px ${c.num};text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:${c.bg};stroke-width:4px}
-.rn{fill:${c.ink};font:600 15px ${c.ui};text-anchor:middle;paint-order:stroke;stroke:${c.bg};stroke-width:4px}
-.ra{fill:${c.muted};font:600 15px ${c.num};text-anchor:middle;paint-order:stroke;stroke:${c.bg};stroke-width:4px}
+.tie{stroke:${c.acc};stroke-width:1.2;stroke-dasharray:5 4}
+.tdt{fill:${c.acc};font:700 14px ${c.num};text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:${c.bg};stroke-width:5px}
+.rn{fill:${c.ink};font:600 14px ${c.ui};text-anchor:middle;paint-order:stroke;stroke:${c.bg};stroke-width:4px;stroke-opacity:.8}
+.ra{fill:${c.muted};font:600 14px ${c.num};text-anchor:middle;paint-order:stroke;stroke:${c.bg};stroke-width:4px;stroke-opacity:.8}
+.pn{fill:${c.ink};font:700 15px ${c.ui};paint-order:stroke;stroke:${c.bg};stroke-width:4px}
+.tn{fill:${c.ink};font:500 13px ${c.ui};text-anchor:middle;paint-order:stroke;stroke:${c.bg};stroke-width:4px}
 .nm{fill:${c.acc}}
 .nt{fill:${c.acc};font:italic 500 14px ${c.ui};dominant-baseline:central;paint-order:stroke;stroke:${c.bg};stroke-width:4px}
-.nt.on{text-decoration:underline}
-.wsel{stroke:${c.acc};stroke-width:8;stroke-linecap:round;opacity:.85}
+.nt.on2{text-decoration:underline}
+.wsel{stroke:${c.acc};stroke-width:8;stroke-linecap:round;opacity:.8}
 .hd{fill:${c.bg};stroke:${c.acc};stroke-width:2}
-.hd.on{fill:${c.acc}}
+.hd.sel{fill:${c.acc}}
+.tsel{fill:none;stroke:${c.acc};stroke-width:3}
 .drw{fill:none;stroke:${c.acc};stroke-width:4;stroke-linejoin:round}
-.dp{fill:${c.acc}}
 .stp{fill:${c.bg};stroke:${c.dim};stroke-width:3}
 .stt{fill:${c.dim};font:600 13px ${c.ui};paint-order:stroke;stroke:${c.bg};stroke-width:4px}
 .endp{fill:${c.acc};stroke:${c.bg};stroke-width:2}
@@ -247,116 +281,168 @@ function svgCss(c){return `.g{stroke:${c.grid};stroke-width:1}
 .tt{fill:#111;font:700 26px Arial,sans-serif}
 .ts{fill:#444;font:16px Arial,sans-serif}
 .tl{stroke:#111;stroke-width:1.5}`}
-const st=document.createElement('style');
-st.textContent=svgCss({grid:'var(--grid)',gridM:'var(--gridM)',fill:'var(--fill)',fillOn:'var(--fillOn)',ink:'var(--ink)',bg:'var(--bg)',acc:'var(--acc)',muted:'var(--muted)',dim:'var(--dim)',num:'var(--num)',ui:'var(--ui)'}).replace(/(^|[}\n,])\./g,'$1#cv .');
-document.head.appendChild(st);
-const EXPCSS=svgCss({grid:'#eee',gridM:'#ddd',fill:'#f6f8fb',fillOn:'#f6f8fb',ink:'#111',bg:'#fff',acc:'#0d5bd7',muted:'#555',dim:'#c4321a',num:'"Arial Narrow",Arial,sans-serif',ui:'Arial,sans-serif'});
+const VARS={grid:'var(--grid)',gridM:'var(--gridM)',kPlot:'var(--kPlot)',ink:'var(--ink)',bg:'var(--bg)',acc:'var(--acc)',muted:'var(--muted)',dim:'var(--dim)',num:'var(--num)',ui:'var(--ui)',
+ lawn:'var(--lawn)',lawnDot:'var(--lawnDot)',bed:'var(--bed)',bedDot:'var(--bedDot)',path:'var(--path)',pave:'var(--pave)',paveLn:'var(--paveLn)',pond:'var(--pond)',house:'var(--house)',tree:'var(--tree)',treeLn:'var(--treeLn)',shrub:'var(--shrub)'};
+const st=document.createElement('style');st.textContent=svgCss(VARS).replace(/(^|[}\n,])\./g,'$1#cv .');document.head.appendChild(st);
+const EXPCSS=svgCss({grid:'#eee',gridM:'#ddd',kPlot:'#fbfdf8',ink:'#111',bg:'#fff',acc:'#2f7d32',muted:'#555',dim:'#c4321a',num:'"Arial Narrow",Arial,sans-serif',ui:'Arial,sans-serif',
+ lawn:'#d9efc2',lawnDot:'#8cc265',bed:'#f4dccb',bedDot:'#d9567a',path:'#efe6d3',pave:'#dfe0da',paveLn:'#b9bbb2',pond:'#c4e3f7',house:'#d6dade',tree:'#a6d684',treeLn:'#4e8f35',shrub:'#77b95f'});
+const DEFS=`<defs><pattern id="pLawn" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" class="lawnBg"/><circle cx="3" cy="3" r="1.1" class="lawnDot"/><circle cx="9" cy="9" r="1.1" class="lawnDot"/></pattern>
+<pattern id="pBed" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" class="bedBg"/><circle cx="4" cy="4" r="2" class="bedDot"/><circle cx="11" cy="10" r="1.6" class="bedDot"/></pattern>
+<pattern id="pPave" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" class="paveBg"/><path d="M0 0H14M0 0V14M7 7H14" class="paveLn"/></pattern>
+<pattern id="pHouse" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" class="houseBg"/><path d="M0 0V10" class="houseLn"/></pattern></defs>`;
 
 function dim(A,B,dd,n,txt){const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<26)return'';
- const o=26,a=add(A,n,o),b=add(B,n,o),t=[(dd[0]+n[0])*3.6,(dd[1]+n[1])*3.6];
+ const o=24,a=add(A,n,o),b=add(B,n,o),t=[(dd[0]+n[0])*3.6,(dd[1]+n[1])*3.6];
  let s=ln(add(A,n,5),add(A,n,o+5),'dl')+ln(add(B,n,5),add(B,n,o+5),'dl')+ln(a,b,'dl')
   +ln([a[0]-t[0],a[1]-t[1]],[a[0]+t[0],a[1]+t[1]],'dk')+ln([b[0]-t[0],b[1]-t[1]],[b[0]+t[0],b[1]+t[1]],'dk');
- let ang=Math.atan2(dd[1],dd[0])*180/Math.PI;if(ang>89.5)ang-=180;else if(ang<=-90.5)ang+=180;
- const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
- return s+`<text class="dt" x="${f1(m[0])}" y="${f1(m[1])}" transform="rotate(${ang.toFixed(1)} ${f1(m[0])} ${f1(m[1])})">${txt}</text>`}
+ return s+label(a,b,dd,txt,'dt')}
+function label(a,b,dd,txt,cls){let ang=Math.atan2(dd[1],dd[0])*180/Math.PI;if(ang>89.5)ang-=180;else if(ang<=-90.5)ang+=180;
+ const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];return`<text class="${cls}" x="${f1(m[0])}" y="${f1(m[1])}" transform="rotate(${ang.toFixed(1)} ${f1(m[0])} ${f1(m[1])})">${txt}</text>`}
+function tie(A,B,txt){const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<4)return'';const dd=[(B[0]-A[0])/L,(B[1]-A[1])/L];return ln(A,B,'tie')+(L>30?label(A,B,dd,txt,'tdt'):'')}
+function scallop(c,r){const n=Math.max(7,Math.min(16,Math.round(r/5))),pts=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;pts.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r])}
+ let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;for(let i=1;i<=n;i++){const a=(i-.5)/n*Math.PI*2;d+=`Q${f1(c[0]+Math.cos(a)*r*1.16)} ${f1(c[1]+Math.sin(a)*r*1.16)} ${f1(pts[i][0])} ${f1(pts[i][1])}`}return d+'Z'}
 
 function scene(v,W,H,o){
  const p=P(),k=v.k,X=q=>[q[0]*k+v.x,q[1]*k+v.y],pt=q=>f1(q[0])+','+f1(q[1]);
- let g='',fl='',wl='',op='',dm='',lb='',ui='';const sel=o.ui?S.sel:null;
- if(o.grid){const s=[100,500,1000,5000,10000].find(s=>s*k>=14)||10000;
+ let g='',fl='',fen='',dm='',tr='',lb='',ui='';const sel=o.ui?S.sel:null,ss=sel&&sel.s!==undefined?sel.s:-1;
+ if(o.grid){const s=[100,500,1000,5000,10000,50000].find(s=>s*k>=14)||50000;
   for(let x=Math.floor(-v.x/k/s)*s;x*k+v.x<=W;x+=s){const sx=f1(x*k+v.x);g+=`<line class="${Math.round(x/s)%5===0?'gM':'g'}" x1="${sx}" y1="0" x2="${sx}" y2="${H}"/>`}
   for(let y=Math.floor(-v.y/k/s)*s;y*k+v.y<=H;y+=s){const sy=f1(y*k+v.y);g+=`<line class="${Math.round(y/s)%5===0?'gM':'g'}" x1="0" y1="${sy}" x2="${W}" y2="${sy}"/>`}}
- p.shapes.forEach((sh,si)=>{
-  const str=sh.pts.map(X).map(pt).join(' ');
-  if(sh.closed){fl+=`<polygon class="room${sel&&sel.t==='shape'&&sel.s===si?' on':''}" points="${str}"/>`;wl+=`<polygon class="wall" points="${str}"/>`}
-  else wl+=`<polyline class="wall" points="${str}"/>`;
-  segs(sh).forEach((_,i)=>{const gi=segInfo(sh,i);if(!gi)return;const A=X(gi.a),B=X(gi.b);dm+=dim(A,B,gi.dd,gi.n,fmt(gi.L));
-   if(sel&&sel.t==='seg'&&sel.s===si&&sel.i===i)ui+=ln(A,B,'wsel')});
-  if(sh.closed&&sh.pts.length>2){const c=X(centroid(sh.pts));lb+=`<text class="rn" x="${f1(c[0])}" y="${f1(c[1]-4)}">${esc(sh.name)}</text><text class="ra" x="${f1(c[0])}" y="${f1(c[1]+15)}">${m2(roomArea(sh))} m²</text>`}
+ const list=p.shapes.map((sh,i)=>({sh,i})).sort((a,b)=>ORDER.indexOf(a.sh.kind)-ORDER.indexOf(b.sh.kind));
+ const [ox,oy]=origin();
+ list.forEach(({sh,i})=>{const sp=sh.pts.map(X),str=sp.map(pt).join(' '),on=i===ss&&sh.kind!=='plot'?' on':'';
+  fl+=`<polygon class="k-${sh.kind}${on}" points="${str}"/>`;
+  if(sh.kind==='plot')fen+=`<polygon class="fence${i===ss?' on':''}" points="${str}"/>`;
+  if(sh.kind==='plot'||sh.kind==='house'||i===ss)segs(sh).forEach((_,j)=>{const gi=segInfo(sh,j);if(!gi)return;const A=X(gi.a),B=X(gi.b);dm+=dim(A,B,gi.dd,gi.n,fmt(gi.L));
+   if(sel&&sel.t==='seg'&&sel.s===i&&sel.i===j)ui+=ln(A,B,'wsel')});
+  const b=bbox(sp);
+  if(sh.kind==='plot'){lb+=`<text class="pn" x="${f1(b[0]+10)}" y="${f1(b[1]+22)}">${esc(sh.name)} · ${sotix(area(sh))} sotix</text>`}
+  else if(b[2]-b[0]>46&&b[3]-b[1]>24){const c=X(centroid(sh.pts));lb+=`<text class="rn" x="${f1(c[0])}" y="${f1(c[1]+(b[3]-b[1]>46?-3:5))}">${esc(sh.name)}</text>`;if(b[3]-b[1]>46)lb+=`<text class="ra" x="${f1(c[0])}" y="${f1(c[1]+15)}">${m2(area(sh))} m²</text>`}
+  if(i===ss&&sh.kind!=='plot'&&plot()){const wb=bbox(sh.pts);ui+=tie(X([ox,wb[1]]),X([wb[0],wb[1]]),fmt(wb[0]-ox))+tie(X([wb[0],oy]),X([wb[0],wb[1]]),fmt(wb[1]-oy))}
+  if(i===ss&&(!sh.rect||sh.kind==='plot'))sp.forEach((q,j)=>ui+=`<circle class="hd${sel.t==='pt'&&sel.i===j?' sel':''}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${sel.t==='pt'&&sel.i===j?8:6}"/>`);
  });
- p.ops.forEach((o2,oi)=>{const gm=opGeom(oi);if(!gm)return;const P1=X(gm.a1),P2=X(gm.a2),n=gm.n,ni=[-n[0],-n[1]],c=sel&&sel.t==='op'&&sel.o===oi?' on':'';
-  op+=ln(P1,P2,'gap');
-  if(o2.type==='win'){op+=ln(add(P1,n,3.5),add(P2,n,3.5),'op'+c)+ln(add(P1,n,-3.5),add(P2,n,-3.5),'op'+c)+ln(P1,P2,'op'+c)+ln(add(P1,n,4),add(P1,n,-4),'op'+c)+ln(add(P2,n,4),add(P2,n,-4),'op'+c)}
-  else{const r=gm.ww*k,E=add(P1,ni,r),cr=ni[0]*gm.dd[1]-ni[1]*gm.dd[0];
-   op+=ln(P1,E,'leaf'+c)+`<path class="arc${c}" d="M${pt(E)} A${f1(r)} ${f1(r)} 0 0 ${cr>0?1:0} ${pt(P2)}"/>`+ln(add(P1,n,4),add(P1,n,-4),'op'+c)+ln(add(P2,n,4),add(P2,n,-4),'op'+c)}
-  if(Math.hypot(P2[0]-P1[0],P2[1]-P1[1])>24){const m=add([(P1[0]+P2[0])/2,(P1[1]+P2[1])/2],o2.type==='win'?ni:n,o2.type==='win'?15:13);op+=`<text class="ot" x="${f1(m[0])}" y="${f1(m[1])}">${fmt(gm.ww)}</text>`}
- });
- p.notes.forEach((nt,i)=>{const q=X([nt.x,nt.y]),c=sel&&sel.t==='note'&&sel.n===i?' on':'';lb+=`<circle class="nm" cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.5"/><text class="nt${c}" x="${f1(q[0]+8)}" y="${f1(q[1])}">${esc(nt.t)}</text>`});
- if(o.ui){
-  if(sel&&sel.s!==undefined&&p.shapes[sel.s])p.shapes[sel.s].pts.forEach((q,i)=>{const s=X(q),on=sel.t==='pt'&&sel.i===i;ui+=`<circle class="hd${on?' on':''}" cx="${f1(s[0])}" cy="${f1(s[1])}" r="${on?8:6}"/>`});
-  if(S.drawing){const ps=S.drawing.pts,sp=ps.map(X);
-   if(sp.length>1)ui+=`<polyline class="drw" points="${sp.map(pt).join(' ')}"/>`;
-   for(let i=1;i<ps.length;i++){const L=len(ps[i-1],ps[i]);if(L<1)continue;const dd=[(ps[i][0]-ps[i-1][0])/L,(ps[i][1]-ps[i-1][1])/L];ui+=dim(sp[i-1],sp[i],dd,[dd[1],-dd[0]],fmt(L))}
-   const s0=sp[0],e=sp[sp.length-1];
-   ui+=`<circle class="stp" cx="${f1(s0[0])}" cy="${f1(s0[1])}" r="9"/><text class="stt" x="${f1(s0[0]-12)}" y="${f1(s0[1]+26)}" text-anchor="end">Boshlanish</text>`;
-   if(sp.length>1)ui+=`<circle class="endp" cx="${f1(e[0])}" cy="${f1(e[1])}" r="7"/>`}
-  const c=[100,200,500,1000,2000,5000,10000,20000,50000].find(m=>m*k>=60)||50000,px=c*k,x=16,y=H-18;
+ p.trees.forEach((t,i)=>{const c=X([t.x,t.y]),r=Math.max(3,t.d/2*k),on=sel&&sel.t==='tree'&&sel.n===i;
+  tr+=`<path class="${t.kind}" d="${scallop(c,r)}"/><circle class="trunk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Math.min(3.5,Math.max(1.5,r/6)).toFixed(1)}"/>`;
+  if(on){ui+=`<circle class="tsel" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r*1.16+4)}"/>`;if(plot())ui+=tie(X([ox,t.y]),c,fmt(t.x-ox))+tie(X([t.x,oy]),c,fmt(t.y-oy))}
+  if(r>5||on)lb+=`<text class="tn" x="${f1(c[0])}" y="${f1(c[1]+r*1.16+14)}">${esc(t.name)}</text>`});
+ p.notes.forEach((nt,i)=>{const q=X([nt.x,nt.y]),c=sel&&sel.t==='note'&&sel.n===i?' on2':'';lb+=`<circle class="nm" cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.5"/><text class="nt${c}" x="${f1(q[0]+8)}" y="${f1(q[1])}">${esc(nt.t)}</text>`});
+ if(o.ui&&S.drawing){const ps=S.drawing.pts,sp=ps.map(X);
+  if(sp.length>1)ui+=`<polyline class="drw" points="${sp.map(pt).join(' ')}"/>`;
+  for(let i=1;i<ps.length;i++){const L=len(ps[i-1],ps[i]);if(L<1)continue;const dd=[(ps[i][0]-ps[i-1][0])/L,(ps[i][1]-ps[i-1][1])/L];ui+=dim(sp[i-1],sp[i],dd,[dd[1],-dd[0]],fmt(L))}
+  const s0=sp[0],e=sp[sp.length-1];ui+=`<circle class="stp" cx="${f1(s0[0])}" cy="${f1(s0[1])}" r="9"/><text class="stt" x="${f1(s0[0]+10)}" y="${f1(s0[1]+26)}">Boshlanish</text>`;
+  if(sp.length>1)ui+=`<circle class="endp" cx="${f1(e[0])}" cy="${f1(e[1])}" r="7"/>`}
+ if(o.ui){const c=[500,1000,2000,5000,10000,20000,50000,100000].find(m=>m*k>=60)||100000,px=c*k,x=16,y=H-18;
   ui+=`<path class="sbl" d="M${x} ${y-6}V${y}H${f1(x+px)}V${y-6}"/><text class="sbt" x="${f1(x+px+8)}" y="${y-3}">${c>=1000?c/1000+' m':c/10+' sm'}</text>`}
- return g+fl+wl+op+dm+lb+ui}
+ return DEFS+g+fl+fen+dm+tr+lb+ui}
 
 let fitted=false;
 function render(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=scene(S.v,W,H,{grid:true,ui:true});
- $('#undoBtn').disabled=!undoS.length;
- const p=P(),empty=!p.shapes.length&&!S.drawing;$('#empty').hidden=!empty;
- const h=$('#hint');h.hidden=empty||!!S.drawing||!!S.sel;h.textContent='O\'lchamni o\'zgartirish uchun devorni bosing'}
-function bounds(){const p=P();let b=null;const ex=(x,y)=>{if(!b)b=[x,y,x,y];else{b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)}};
- p.shapes.forEach(sh=>sh.pts.forEach(q=>ex(q[0],q[1])));p.notes.forEach(n=>ex(n.x,n.y));if(S.drawing)S.drawing.pts.forEach(q=>ex(q[0],q[1]));return b}
+ $('#undoBtn').disabled=!undoS.length;const p=P(),empty=!p.shapes.length&&!p.trees.length&&!S.drawing;$('#empty').hidden=!empty;
+ const h=$('#hint');h.hidden=empty||!!S.drawing||!!S.sel;h.textContent='Obyektni bosing: o\'lchamini o\'zgartirish yoki surish uchun'}
+function bounds(){const p=P();let b=null;const ex=(x,y,r=0)=>{if(!b)b=[x-r,y-r,x+r,y+r];else{b[0]=Math.min(b[0],x-r);b[1]=Math.min(b[1],y-r);b[2]=Math.max(b[2],x+r);b[3]=Math.max(b[3],y+r)}};
+ p.shapes.forEach(sh=>sh.pts.forEach(q=>ex(q[0],q[1])));p.trees.forEach(t=>ex(t.x,t.y,t.d/2));p.notes.forEach(n=>ex(n.x,n.y));if(S.drawing)S.drawing.pts.forEach(q=>ex(q[0],q[1]));return b}
 function fit(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;fitted=true;const b=bounds();
- if(!b){S.v={k:.1,x:W/2,y:H/2};render();return}
- const m=70,bw=Math.max(b[2]-b[0],3000),bh=Math.max(b[3]-b[1],3000),k=clampK(Math.min((W-2*m)/bw,(H-2*m)/bh));
+ if(!b){S.v={k:.03,x:W/2,y:H/2};render();return}
+ const m=60,bw=Math.max(b[2]-b[0],5000),bh=Math.max(b[3]-b[1],5000),k=clampK(Math.min((W-2*m)/bw,(H-2*m)/bh));
  S.v={k,x:W/2-(b[0]+b[2])/2*k,y:H/2-(b[1]+b[3])/2*k};render()}
 
-/* ---------- new rooms ---------- */
-function origin(){const b=bounds();return b?[Math.ceil((b[2]+1500)/100)*100,Math.round(b[1]/100)*100]:[0,0]}
-const roomName=()=>`Xona ${P().shapes.filter(s=>s.closed).length+1}`;
-const optHTML=`<button class="opt" data-new="rect"><svg viewBox="0 0 60 48" fill="none"><rect x="8" y="8" width="44" height="32" stroke="currentColor" stroke-width="3.5"/><path d="M8 3h44M3 8v32" stroke="#c4321a" stroke-width="1.5"/></svg><div><b>To'rtburchak xona</b><span>Eni va bo'yini yozasiz, xona o'zi chiziladi</span></div></button>
-<button class="opt" data-new="walls"><svg viewBox="0 0 60 48" fill="none"><path d="M8 8h44v18H34v14H8z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="8" cy="8" r="4" fill="#c4321a"/></svg><div><b>Devorma-devor</b><span>Murakkab xona: har devor o'lchamini ketma-ket yozasiz</span></div></button>`;
-$('#empty .opts').innerHTML=optHTML;
-async function newRoom(kind){D.hidden=true;S.sel=null;
- if(kind==='rect'){const u=P().unit,r=await ask('To\'rtburchak xona',[{id:'name',label:'Xona nomi',value:roomName()},{id:'w',label:`Eni (gorizontal), ${u}`,value:'',num:1,big:1},{id:'h',label:`Bo'yi (vertikal), ${u}`,value:'',num:1,big:1}],'Chizish',false,'',1);
-  if(!r)return;const w=parseLen(r.w),h=parseLen(r.h);if(!w||!h){toast('Eni va bo\'yini to\'g\'ri yozing');return newRoom('rect')}
-  const [x,y]=origin();snap();P().shapes.push({name:r.name.trim()||roomName(),closed:true,pts:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]});
-  commit();fit();toast(`Tayyor: ${m2(w*h)} m². Eshik yoki deraza uchun devorni bosing`);return}
- S.drawing={pts:[origin()],name:roomName()};setOpen(false);wizUpdate();fit();setTimeout(()=>$('#lenIn').focus(),60)}
+/* ---------- dialogs ---------- */
+const D=$('#dlg'),DI=$('#dlgIn');
+D.addEventListener('click',e=>{if(e.target===D)D.hidden=true});
+function fld(f){return`<label class="f${f.num?' big':''}"><span>${esc(f.label)}</span><input id="q_${f.id}" value="${esc(f.value)}" ${f.num?'inputmode="decimal"':''} autocomplete="off"></label>`}
+function ask(title,fields,ok,o){o=o||{};return new Promise(res=>{DI.onclick=null;
+ DI.innerHTML=`<form id="dlgF"><h3>${esc(title)}</h3>${o.extra||''}${fields.map(f=>f.pair?`<div class="two">${f.pair.map(fld).join('')}</div>`:fld(f)).join('')}${o.alt?`<div class="row"><button type="button" class="btn link" id="dlgAlt">${esc(o.alt)}</button></div>`:''}<div class="row end"><button type="button" class="btn" id="dlgNo">Bekor</button><button class="btn ${o.danger?'dang':'pri'}">${esc(ok||'Saqlash')}</button></div></form>`;
+ D.hidden=false;const done=v=>{D.hidden=true;res(v)};$('#dlgNo').onclick=()=>done(null);if(o.alt)$('#dlgAlt').onclick=()=>done({__alt:1});
+ const all=fields.flatMap(f=>f.pair||[f]);
+ $('#dlgF').onsubmit=e=>{e.preventDefault();const r={};all.forEach(f=>r[f.id]=$('#q_'+f.id).value);done(r)};
+ const fi=DI.querySelectorAll('input')[o.focus||0];if(fi)setTimeout(()=>fi.focus(),40)})}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2800)}
+
+/* ---------- adding ---------- */
+const ICON={
+ rect:'<svg viewBox="0 0 60 48" fill="none"><rect x="8" y="8" width="44" height="32" stroke="currentColor" stroke-width="3" stroke-dasharray="9 3 2 3"/><path d="M8 3h44M3 8v32" stroke="#c4321a" stroke-width="1.5"/></svg>',
+ walls:'<svg viewBox="0 0 60 48" fill="none"><path d="M8 10L50 6l4 34H14z" stroke="currentColor" stroke-width="3" stroke-dasharray="9 3 2 3" stroke-linejoin="round"/><circle cx="8" cy="10" r="4" fill="#c4321a"/></svg>',
+ house:'<svg viewBox="0 0 44 36"><rect x="8" y="7" width="28" height="22" fill="#d6dade" stroke="#222" stroke-width="2.5"/></svg>',
+ lawn:'<svg viewBox="0 0 44 36"><rect x="5" y="7" width="34" height="22" rx="2" fill="#d9efc2" stroke="#8cc265" stroke-width="2"/><g fill="#6aa84f"><circle cx="12" cy="14" r="1.5"/><circle cx="22" cy="22" r="1.5"/><circle cx="31" cy="13" r="1.5"/></g></svg>',
+ bed:'<svg viewBox="0 0 44 36"><rect x="6" y="11" width="32" height="14" rx="2" fill="#f4dccb" stroke="#a0705a" stroke-width="2"/><g fill="#d9567a"><circle cx="13" cy="18" r="2.5"/><circle cx="22" cy="18" r="2.5"/><circle cx="31" cy="18" r="2.5"/></g></svg>',
+ path:'<svg viewBox="0 0 44 36"><path d="M17 3h10v30H17z" fill="#efe6d3" stroke="#a89878" stroke-width="2"/></svg>',
+ paving:'<svg viewBox="0 0 44 36"><rect x="8" y="6" width="28" height="24" fill="#dfe0da" stroke="#8d8f86" stroke-width="2"/><path d="M8 14h28M8 22h28M17 6v24M27 6v24" stroke="#b0b2a9"/></svg>',
+ pond:'<svg viewBox="0 0 44 36"><ellipse cx="22" cy="18" rx="16" ry="10" fill="#c4e3f7" stroke="#4b97c9" stroke-width="2"/></svg>',
+ tree:'<svg viewBox="0 0 44 36"><circle cx="22" cy="18" r="14" fill="#a6d684" stroke="#4e8f35" stroke-width="2"/><circle cx="22" cy="18" r="2.5" fill="#6b4a2b"/></svg>',
+ shrub:'<svg viewBox="0 0 44 36"><circle cx="16" cy="20" r="7" fill="#77b95f" stroke="#4e8f35" stroke-width="2"/><circle cx="29" cy="17" r="6" fill="#77b95f" stroke="#4e8f35" stroke-width="2"/></svg>',
+ note:'<svg viewBox="0 0 44 36" fill="none" stroke="#2f7d32" stroke-width="2.5"><path d="M12 9h20M22 9v20M17 29h10"/></svg>'};
+const plotOpts=`<button class="opt" data-plot="rect">${ICON.rect}<div><b>To'rtburchak uchastka</b><span>Eni va bo'yini yozasiz, chegara o'zi chiziladi</span></div></button>
+<button class="opt" data-plot="walls">${ICON.walls}<div><b>Tomonma-tomon</b><span>Qiyshiq uchastka: har tomon uzunligini ketma-ket yozasiz</span></div></button>`;
+$('#empty .opts').innerHTML=plotOpts;
+const nameFor=kind=>{const n=P().shapes.filter(s=>s.kind===kind).length;return K[kind].t+(n?' '+(n+1):'')};
+async function addPlot(how){D.hidden=true;S.sel=null;const u=P().unit;
+ if(how==='rect'){const r=await ask('To\'rtburchak uchastka',[{pair:[{id:'w',label:`Eni (chapdan o'ngga), ${u}`,value:'',num:1},{id:'h',label:`Bo'yi (tepadan pastga), ${u}`,value:'',num:1}]}],'Chizish');
+  if(!r)return;const w=parseNum(r.w),h=parseNum(r.h);if(!w||!h){toast('Eni va bo\'yini to\'g\'ri yozing');return addPlot('rect')}
+  snap();P().shapes.unshift({kind:'plot',name:'Uchastka',rect:true,pts:[[0,0],[w,0],[w,h],[0,h]]});commit();fit();toast(`Uchastka: ${sotix(w*h)} sotix. Endi «Qo'shish»ni bosing`);return}
+ startWiz([0,0],'plot','Uchastka')}
+async function addKind(kind){D.hidden=true;S.sel=null;const u=P().unit,d=K[kind],[ox,oy]=origin();
+ const r=await ask(d.t,[{id:'name',label:'Nomi',value:nameFor(kind)},{pair:[{id:'w',label:`Eni, ${u}`,value:fmt(d.w),num:1},{id:'h',label:`Bo'yi, ${u}`,value:fmt(d.h),num:1}]},
+  {pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:fmt(1000),num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:fmt(1000),num:1}]}],'Qo\'shish',{alt:'Shakli to\'rtburchak emasmi? Tomonma-tomon chizish',focus:1,
+  extra:'<p class="note">Joyi: obyektning chap-yuqori burchagigacha bo\'lgan masofa.</p>'});
+ if(!r)return;
+ if(r.__alt){const s=await ask(d.t+': boshlanish nuqtasi',[{id:'name',label:'Nomi',value:nameFor(kind)},{pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:fmt(1000),num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:fmt(1000),num:1}]}],'Boshlash',{focus:1,extra:'<p class="note">Bitta burchakdan boshlaysiz, keyin har tomon uzunligini yozasiz.</p>'});
+  if(!s)return;const x=parseNum(s.x,1),y=parseNum(s.y,1);startWiz([ox+(x??0),oy+(y??0)],kind,s.name.trim()||nameFor(kind));return}
+ const w=parseNum(r.w),h=parseNum(r.h),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!w||!h||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
+ const X0=ox+x,Y0=oy+y;snap();P().shapes.push({kind,name:r.name.trim()||nameFor(kind),rect:true,pts:[[X0,Y0],[X0+w,Y0],[X0+w,Y0+h],[X0,Y0+h]]});
+ S.sel={t:'shape',s:P().shapes.length-1};commit(false);fit();toast(`${K[kind].t}: ${m2(w*h)} m²`)}
+async function addTree(kind){D.hidden=true;S.sel=null;const u=P().unit,[ox,oy]=origin(),tr=kind==='tree';
+ const r=await ask(tr?'Daraxt':'Buta',[{id:'name',label:'Nomi (masalan: Olma, Archa, Atirgul)',value:tr?'Daraxt':'Buta'},{id:'d',label:`Toj diametri, ${u}`,value:fmt(tr?4000:1000),num:1},
+  {pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:'',num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:'',num:1}]}],'Qo\'shish',{focus:2,extra:'<p class="note">Joyi: tanasigacha (markazigacha) bo\'lgan masofa.</p>'});
+ if(!r)return;const d=parseNum(r.d),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!d||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
+ snap();P().trees.push({kind,name:r.name.trim()||(tr?'Daraxt':'Buta'),d,x:ox+x,y:oy+y});commit();toast('Qo\'shildi. Yana qo\'shish uchun «Qo\'shish»ni bosing')}
+async function addNote(){D.hidden=true;const r=await ask('Izoh',[{id:'t',label:'Matn (masalan: quduq, elektr ustuni, qiyalik)',value:''}],'Qo\'shish');
+ if(r&&r.t.trim()){const c=toW(stage.clientWidth/2,stage.clientHeight/2);snap();P().notes.push({x:c[0],y:c[1],t:r.t.trim()});S.sel={t:'note',n:P().notes.length-1};commit(true);toast('Izohni kerakli joyga barmoq bilan suring')}}
+$('#addBtn').onclick=()=>{DI.onclick=null;
+ if(!plot())DI.innerHTML=`<h3>Avval uchastka</h3>${plotOpts}<div class="row end"><button class="btn" id="dlgNo">Bekor</button></div>`;
+ else DI.innerHTML=`<h3>Nima qo'shamiz?</h3><div class="kg">${['house','lawn','bed','path','paving','pond','tree','shrub','note'].map(k=>`<button class="ki" data-add="${k}">${ICON[k]}${k==='tree'?'Daraxt':k==='shrub'?'Buta':k==='note'?'Izoh':K[k].t}</button>`).join('')}</div><div class="row end"><button class="btn" id="dlgNo">Bekor</button></div>`;
+ D.hidden=false;$('#dlgNo').onclick=()=>D.hidden=true};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-plot]');if(a)return addPlot(a.dataset.plot);const b=e.target.closest('[data-add]');if(!b)return;const k=b.dataset.add;
+ if(k==='tree'||k==='shrub')addTree(k);else if(k==='note')addNote();else addKind(k)});
+
+/* ---------- side-by-side wizard ---------- */
+function startWiz(p0,kind,name){S.drawing={pts:[p0],kind,name};setOpen(false);wizUpdate();fit();setTimeout(()=>$('#lenIn').focus(),60)}
 function wizUpdate(){const d=S.drawing;$('#wiz').hidden=!d;$('#tools').hidden=!!d;$('#side').hidden=!!d;if(!d)return;
- const n=d.pts.length;$('#wizStep').textContent=`${n}-devor`;
+ const n=d.pts.length;$('#wizStep').textContent=`${d.name}: ${n}-tomon`;
  const s=d.pts[0],e=d.pts[n-1],dx=s[0]-e[0],dy=s[1]-e[1];
- $('#wizSub').textContent=n===1?'Burchakdan boshlang. Uzunlikni yozing va yo\'nalishni bosing':n<3?'Keyingi devor uzunligini yozing va yo\'nalishni bosing':`Boshlanishgacha: ${Math.abs(dx)>.5?fmt(Math.abs(dx))+(dx>0?' o\'ngga':' chapga'):''}${Math.abs(dx)>.5&&Math.abs(dy)>.5?', ':''}${Math.abs(dy)>.5?fmt(Math.abs(dy))+(dy>0?' pastga':' tepaga'):''}`;
+ $('#wizSub').textContent=n===1?'Burchakdan boshlang. Uzunlikni yozing va yo\'nalishni bosing':n<3?'Keyingi tomon uzunligini yozing va yo\'nalishni bosing':`Boshlanishgacha: ${Math.abs(dx)>1?fmt(Math.abs(dx))+(dx>0?' o\'ngga':' chapga'):''}${Math.abs(dx)>1&&Math.abs(dy)>1?', ':''}${Math.abs(dy)>1?fmt(Math.abs(dy))+(dy>0?' pastga':' tepaga'):''}. «Yopish» ham mumkin`;
  $('#wBack').disabled=n<2;$('#wClose').disabled=n<3}
-function go(dx,dy){const L=parseLen($('#lenIn').value);if(!L){toast('Avval devor uzunligini yozing');$('#lenIn').focus();return}
- const ps=S.drawing.pts,l=ps[ps.length-1],q=[l[0]+dx*L,l[1]+dy*L];$('#lenIn').value='';
- if(ps.length>=3&&same(q,ps[0])){finish();return}
- ps.push(q);wizUpdate();fit()}
-function finish(){const d=S.drawing;if(!d||d.pts.length<3){toast('Kamida 3 ta devor kerak');return}
- snap();P().shapes.push({name:d.name,closed:true,pts:d.pts.map(q=>[q[0],q[1]])});S.drawing=null;const a=roomArea(P().shapes[P().shapes.length-1]);
- wizUpdate();commit();fit();toast(`Xona tayyor: ${m2(a)} m²`)}
-$('#addBtn').onclick=()=>{DI.onclick=null;DI.innerHTML=`<h3>Yangi xona</h3>${optHTML}<div class="row end"><button class="btn" id="dlgNo">Bekor</button></div>`;D.hidden=false;$('#dlgNo').onclick=()=>D.hidden=true};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-new]');if(b)newRoom(b.dataset.new)});
+function go(dx,dy){const L=parseNum($('#lenIn').value);if(!L){toast('Avval uzunlikni yozing');$('#lenIn').focus();return}
+ const f=dx&&dy?Math.SQRT1_2:1,ps=S.drawing.pts,l=ps[ps.length-1],q=[l[0]+dx*L*f,l[1]+dy*L*f];$('#lenIn').value='';
+ if(ps.length>=3&&same(q,ps[0])){finish();return}ps.push(q);wizUpdate();fit()}
+function finish(){const d=S.drawing;if(!d||d.pts.length<3){toast('Kamida 3 ta tomon kerak');return}
+ snap();const sh={kind:d.kind,name:d.name,pts:d.pts.map(q=>[q[0],q[1]])};if(d.kind==='plot')P().shapes.unshift(sh);else P().shapes.push(sh);S.drawing=null;
+ wizUpdate();commit();fit();toast(d.kind==='plot'?`Uchastka: ${sotix(area(sh))} sotix. Endi «Qo'shish»ni bosing`:`${d.name}: ${m2(area(sh))} m²`)}
 document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{const[dx,dy]=b.dataset.dir.split(',').map(Number);go(dx,dy)}});
 $('#wBack').onclick=()=>{const ps=S.drawing.pts;if(ps.length>1)ps.pop();wizUpdate();fit()};
 $('#wClose').onclick=finish;
 $('#wCancel').onclick=()=>{S.drawing=null;wizUpdate();fit()};
 
 /* ---------- edits ---------- */
-function applyLen(si,i,nl){const sh=P().shapes[si],ps=sh.pts,n=ps.length;snap();
- if(sh.closed&&i===n-1){const a=ps[n-1],b=ps[0],L=len(a,b),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],dl=nl-L;ps[n-1]=[a[0]-d[0]*dl,a[1]-d[1]*dl]}
+function applyLen(si,i,nl){const sh=P().shapes[si],ps=sh.pts,n=ps.length;snap();sh.rect=false;
+ if(i===n-1){const a=ps[n-1],b=ps[0],L=len(a,b),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],dl=nl-L;ps[n-1]=[a[0]-d[0]*dl,a[1]-d[1]*dl]}
  else{const a=ps[i],b=ps[i+1],L=len(a,b),d=[(b[0]-a[0])/L,(b[1]-a[1])/L],dl=nl-L;for(let j=i+1;j<n;j++)ps[j]=[ps[j][0]+d[0]*dl,ps[j][1]+d[1]*dl]}
  commit();toast('O\'lcham yangilandi')}
-function delShape(si){const p=P();p.shapes.splice(si,1);p.ops=p.ops.filter(o=>o.s!==si);p.ops.forEach(o=>{if(o.s>si)o.s--})}
-function addOp(si,i,type){const p=P(),g=segInfo(p.shapes[si],i);if(!g)return;snap();let w=type==='win'?1200:900;if(w>g.L*.9)w=Math.round(g.L*.8);
- p.ops.push({s:si,i,off:Math.round((g.L-w)/2),w,h:type==='win'?1500:2100,type});S.sel={t:'op',o:p.ops.length-1};commit(true)}
 function delSel(){const s=S.sel,p=P();if(!s)return;snap();
- if(s.t==='seg'||s.t==='shape'||s.t==='pt')delShape(s.s);else if(s.t==='op')p.ops.splice(s.o,1);else if(s.t==='note')p.notes.splice(s.n,1);S.sel=null;commit()}
+ if(s.t==='tree')p.trees.splice(s.n,1);else if(s.t==='note')p.notes.splice(s.n,1);
+ else if(s.t==='pt'){if(p.shapes[s.s].pts.length>3){p.shapes[s.s].pts.splice(s.i,1);p.shapes[s.s].rect=false}else p.shapes.splice(s.s,1)}else p.shapes.splice(s.s,1);S.sel=null;commit()}
 function commit(open){save();render();panel(open);head()}
 function undo(){if(!undoS.length)return;setProj(JSON.parse(undoS.pop()));S.sel=null;commit()}
 
 /* ---------- hit test ---------- */
-function hit(sx,sy){const p=P(),s=S.sel;
- for(let i=p.notes.length-1;i>=0;i--){const q=T([p.notes[i].x,p.notes[i].y]),w=p.notes[i].t.length*7.5+16;if(sx>q[0]-10&&sx<q[0]+w&&Math.abs(sy-q[1])<14)return{t:'note',n:i}}
- for(let i=0;i<p.ops.length;i++){const g=opGeom(i);if(g&&dseg(sx,sy,T(g.a1),T(g.a2))<12)return{t:'op',o:i}}
- if(s&&s.s!==undefined&&p.shapes[s.s]){const ps=p.shapes[s.s].pts;for(let i=0;i<ps.length;i++){const q=T(ps[i]);if(Math.hypot(q[0]-sx,q[1]-sy)<16)return{t:'pt',s:s.s,i}}}
- let best=null,bd=18;p.shapes.forEach((sh,si)=>segs(sh).forEach(([a,b],i)=>{const d=dseg(sx,sy,T(a),T(b));if(d<bd){bd=d;best={t:'seg',s:si,i}}}));if(best)return best;
- const w=toW(sx,sy);for(let i=p.shapes.length-1;i>=0;i--){const sh=p.shapes[i];if(sh.closed&&inPoly(w,sh.pts))return{t:'shape',s:i}}return null}
+function hit(sx,sy){const p=P(),s=S.sel,ss=s&&s.s!==undefined?s.s:-1,w=toW(sx,sy);
+ for(let i=p.notes.length-1;i>=0;i--){const q=T([p.notes[i].x,p.notes[i].y]),wd=p.notes[i].t.length*7.5+16;if(sx>q[0]-10&&sx<q[0]+wd&&Math.abs(sy-q[1])<14)return{t:'note',n:i}}
+ let bt=null,bd=1e9;p.trees.forEach((t,i)=>{const c=T([t.x,t.y]),d=Math.hypot(c[0]-sx,c[1]-sy),r=Math.max(16,t.d/2*S.v.k);if(d<r&&d<bd){bd=d;bt={t:'tree',n:i}}});if(bt)return bt;
+ if(ss>=0&&p.shapes[ss]){const sh=p.shapes[ss];if(!sh.rect||sh.kind==='plot'){for(let i=0;i<sh.pts.length;i++){const q=T(sh.pts[i]);if(Math.hypot(q[0]-sx,q[1]-sy)<16)return{t:'pt',s:ss,i}}
+  let b=null,d0=16;segs(sh).forEach(([a,c],i)=>{const d=dseg(sx,sy,T(a),T(c));if(d<d0){d0=d;b={t:'seg',s:ss,i}}});if(b)return b}}
+ const order=p.shapes.map((sh,i)=>({sh,i})).sort((a,b)=>ORDER.indexOf(b.sh.kind)-ORDER.indexOf(a.sh.kind));
+ for(const {sh,i} of order){if(sh.kind!=='plot'&&inPoly(w,sh.pts))return{t:'shape',s:i}}
+ let bs=null,d1=16;p.shapes.forEach((sh,si)=>{if(sh.kind!=='plot')return;segs(sh).forEach(([a,c],i)=>{const d=dseg(sx,sy,T(a),T(c));if(d<d1){d1=d;bs={t:'seg',s:si,i}}})});if(bs)return bs;
+ for(const {sh,i} of order)if(sh.kind==='plot'&&inPoly(w,sh.pts))return{t:'shape',s:i};return null}
 
 /* ---------- pointer ---------- */
 const ptrs=new Map();let G=null;
@@ -364,100 +450,100 @@ const rel=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clie
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
 svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}const q=rel(e);ptrs.set(e.pointerId,q);
  if(ptrs.size===2){const[a,b]=[...ptrs.values()];G={t:'pinch',d:dist(a,b)||1,m:mid(a,b),v:{...S.v}};return}
- G={t:'tap',s:q,last:q,moved:false,tg:null};
- if(!S.drawing){const h=hit(q[0],q[1]);if(h&&(h.t==='pt'||h.t==='op'||h.t==='note'))G.tg=h}});
+ G={t:'tap',s:q,last:q,moved:false,tg:null};const s=S.sel;
+ if(!S.drawing&&s){const h=hit(q[0],q[1]),p=P();
+  if(h&&h.t==='pt')G.tg=h;else if(h&&(h.t==='tree'||h.t==='note')&&h.t===s.t&&h.n===s.n)G.tg=h;
+  else if(s.t==='shape'&&p.shapes[s.s]&&p.shapes[s.s].kind!=='plot'&&inPoly(toW(q[0],q[1]),p.shapes[s.s].pts))G.tg={t:'move',s:s.s,w:toW(q[0],q[1])}}});
 svg.addEventListener('pointermove',e=>{const q=rel(e);if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,q);if(!G)return;
  if(G.t==='pinch'){if(ptrs.size<2)return;const[a,b]=[...ptrs.values()],k=clampK(G.v.k*dist(a,b)/G.d),m=mid(a,b),wx=(G.m[0]-G.v.x)/G.v.k,wy=(G.m[1]-G.v.y)/G.v.k;S.v={k,x:m[0]-wx*k,y:m[1]-wy*k};render();return}
- if(!G.moved&&dist(q,G.s)>7){G.moved=true;if(G.tg){snap();S.sel=G.tg}}
+ if(!G.moved&&dist(q,G.s)>7){G.moved=true;if(G.tg){snap();if(G.tg.t==='pt'){S.sel=G.tg;P().shapes[G.tg.s].rect=false}}}
  if(!G.moved)return;
  if(G.tg)drag(G.tg,q);else{S.v.x+=q[0]-G.last[0];S.v.y+=q[1]-G.last[1]}
  G.last=q;render()});
 function up(e){const wasTap=G&&G.t==='tap'&&!G.moved&&e.type==='pointerup'&&ptrs.size===1,g=G;ptrs.delete(e.pointerId);
- if(wasTap)tap(g.s);if(g&&g.t==='tap'&&g.tg&&g.moved)commit();
+ if(wasTap)tap(g.s);if(g&&g.t==='tap'&&g.tg&&g.moved){if(g.tg.t==='move'){const sh=P().shapes[g.tg.s];sh.pts=sh.pts.map(q=>[Math.round(q[0]/10)*10,Math.round(q[1]/10)*10])}commit()}
  if(!ptrs.size)G=null;else if(g&&g.t==='pinch'){const r=[...ptrs.values()][0];G={t:'tap',s:r,last:r,moved:true,tg:null}}}
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();const q=rel(e),k0=S.v.k,k=clampK(k0*Math.exp(-e.deltaY*.0015)),wx=(q[0]-S.v.x)/k0,wy=(q[1]-S.v.y)/k0;S.v={k,x:q[0]-wx*k,y:q[1]-wy*k};render()},{passive:false});
-function drag(tg,q){const p=P(),w=toW(q[0],q[1]),s=step();
- if(tg.t==='pt'){let r=[Math.round(w[0]/s)*s,Math.round(w[1]/s)*s];p.shapes.forEach((sh,si)=>sh.pts.forEach((v,i)=>{if(si===tg.s&&i===tg.i)return;const sv=T(v);if(Math.hypot(sv[0]-q[0],sv[1]-q[1])<12)r=[v[0],v[1]]}));p.shapes[tg.s].pts[tg.i]=r}
- else if(tg.t==='op'){const g=opGeom(tg.o);if(!g)return;let t=(w[0]-g.a[0])*g.dd[0]+(w[1]-g.a[1])*g.dd[1]-g.ww/2;p.ops[tg.o].off=Math.max(0,Math.min(g.L-g.ww,Math.round(t/10)*10))}
+function drag(tg,q){const p=P(),w=toW(q[0],q[1]),s=step(),rd=v=>Math.round(v/s)*s;
+ if(tg.t==='pt'){let r=[rd(w[0]),rd(w[1])];p.shapes.forEach((sh,si)=>sh.pts.forEach((v,i)=>{if(si===tg.s&&i===tg.i)return;const sv=T(v);if(Math.hypot(sv[0]-q[0],sv[1]-q[1])<12)r=[v[0],v[1]]}));p.shapes[tg.s].pts[tg.i]=r}
+ else if(tg.t==='move'){const dx=w[0]-tg.w[0],dy=w[1]-tg.w[1];tg.w=w;p.shapes[tg.s].pts=p.shapes[tg.s].pts.map(v=>[v[0]+dx,v[1]+dy])}
+ else if(tg.t==='tree'){p.trees[tg.n].x=rd(w[0]);p.trees[tg.n].y=rd(w[1])}
  else if(tg.t==='note'){p.notes[tg.n].x=w[0];p.notes[tg.n].y=w[1]}}
-function tap(q){if(S.drawing){toast('Uzunlikni yozib, strelkani bosing');return}
- S.sel=hit(q[0],q[1]);render();panel(!!S.sel)}
+function tap(q){if(S.drawing){toast('Uzunlikni yozib, strelkani bosing');return}S.sel=hit(q[0],q[1]);render();panel(!!S.sel)}
 
 /* ---------- side panel ---------- */
 const side=$('#side');
 function setOpen(o){side.classList.toggle('open',!!o)}
-function field(id,label,val,num,big){return`<label class="f${big?' big':''}"><span>${label}</span><input id="${id}" ${num?'inputmode="decimal"':''} value="${esc(val)}" autocomplete="off"></label>`}
-function panel(open){const p=P(),s=S.sel,u=p.unit;let t='Xonalar',h='';
- if(s&&(s.t==='seg')&&p.shapes[s.s]){const sh=p.shapes[s.s],g=segInfo(sh,s.i);t=`${sh.name}: ${s.i+1}-devor`;
-  h=`${field('fLen',`Shu devor uzunligi, ${u}`,g?fmt(g.L):'',1,1)}<button class="btn pri" data-a="len" style="width:100%">Saqlash</button>
-  <p class="note">Ruletkadagi aniq o'lchamni yozing.</p>
-  <div class="row"><button class="btn" data-a="door">+ Eshik</button><button class="btn" data-a="win">+ Deraza</button></div>
-  <div class="row"><button class="btn dang" data-a="del">Xonani o'chirish</button></div>`}
- else if(s&&s.t==='pt'&&p.shapes[s.s]){t=`${p.shapes[s.s].name}: burchak`;h=`<p class="note">Burchakni barmoq bilan tortib suring.</p>`}
- else if(s&&s.t==='op'&&p.ops[s.o]){const o=p.ops[s.o];t=o.type==='win'?'Deraza':'Eshik';
-  h=`<label class="f"><span>Turi</span><select id="oType"><option value="door"${o.type==='door'?' selected':''}>Eshik</option><option value="win"${o.type==='win'?' selected':''}>Deraza</option></select></label>
-  <div class="two">${field('oW',`Eni, ${u}`,fmt(o.w),1)}${field('oH',`Balandligi, ${u}`,fmt(o.h),1)}</div>
-  ${field('oOff',`Burchakdan masofa, ${u}`,fmt(o.off),1)}
-  <p class="note">Barmoq bilan devor bo'ylab surish ham mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
- else if(s&&s.t==='note'&&p.notes[s.n]){t='Izoh';h=`${field('nT','Matn',p.notes[s.n].t)}<p class="note">Izohni barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
- else if(s&&s.t==='shape'&&p.shapes[s.s]){const sh=p.shapes[s.s];t=sh.name;
-  h=`${field('fName','Xona nomi',sh.name)}<div class="stats"><div class="st"><small>Pol maydoni</small><b>${m2(roomArea(sh))} m²</b></div><div class="st"><small>Perimetr</small><b>${(perim(sh)/1000).toFixed(2)} m</b></div><div class="st"><small>Devorlar (bo'yoq)</small><b>${m2(wallArea(s.s))} m²</b></div></div>
-  <p class="note">Devorlar = perimetr × shift balandligi (${fmt(p.h,'mm')} mm), eshik va derazalar ayirilgan.</p><div class="row"><button class="btn dang" data-a="del">Xonani o'chirish</button></div>`}
- else{S.sel=null;const rooms=p.shapes.map((sh,i)=>({sh,i})).filter(r=>r.sh.closed),tot=rooms.reduce((a,r)=>a+roomArea(r.sh),0),tw=rooms.reduce((a,r)=>a+wallArea(r.i),0);
-  t=rooms.length?`Xonalar · jami ${m2(tot)} m²`:'Xonalar';
-  h=(rooms.length?`<table><thead><tr><th>Xona</th><th class="n">Maydon</th><th class="n">Perimetr</th></tr></thead><tbody>${rooms.map(r=>`<tr data-shape="${r.i}"><td>${esc(r.sh.name)}</td><td class="n">${m2(roomArea(r.sh))} m²</td><td class="n">${(perim(r.sh)/1000).toFixed(2)} m</td></tr>`).join('')}</tbody><tfoot><tr><td>Jami</td><td class="n">${m2(tot)} m²</td><td></td></tr></tfoot></table>`:`<p class="note">Hali xona yo'q. Pastdagi «Xona qo'shish» tugmasini bosing.</p>`)
-  +`${field('fH','Shift balandligi, mm',p.h,1)}<p class="note">Devorlar maydoni (eshik va derazasiz): <b>${m2(tw)} m²</b></p>`}
+function field(id,label,val,num){return`<label class="f${num?' big':''}"><span>${label}</span><input id="${id}" ${num?'inputmode="decimal"':''} value="${esc(val)}" autocomplete="off"></label>`}
+function summary(){const p=P(),pl=plot(),by={};p.shapes.forEach(sh=>{if(sh.kind!=='plot')by[sh.kind]=(by[sh.kind]||0)+area(sh)});
+ const nt=p.trees.filter(t=>t.kind==='tree').length,ns=p.trees.length-nt,used=Object.values(by).reduce((a,b)=>a+b,0);
+ let h=pl?`<div class="stats"><div class="st"><small>Uchastka</small><b>${sotix(area(pl))} sotix</b></div><div class="st"><small>Maydon</small><b>${m2(area(pl))} m²</b></div><div class="st"><small>Panjara uzunligi</small><b>${fmt(perim(pl),'m')} m</b></div></div>`:`<p class="note">Hali uchastka yo'q. «Qo'shish»ni bosing.</p>`;
+ const rows=ORDER.filter(k=>by[k]).map(k=>`<tr><td><span class="sw" style="background:${SW[k]}"></span>${K[k].t}</td><td class="n">${m2(by[k])} m²</td></tr>`).join('');
+ if(rows||p.trees.length)h+=`<table><thead><tr><th>Obyekt</th><th class="n">Hajmi</th></tr></thead><tbody>${rows}${nt?`<tr><td><span class="sw" style="background:var(--tree)"></span>Daraxtlar</td><td class="n">${nt} ta</td></tr>`:''}${ns?`<tr><td><span class="sw" style="background:var(--shrub)"></span>Butalar</td><td class="n">${ns} ta</td></tr>`:''}</tbody>${pl&&used?`<tfoot><tr><td>Bo'sh joy</td><td class="n">${m2(Math.max(0,area(pl)-used))} m²</td></tr></tfoot>`:''}</table>`;
+ return h}
+function panel(open){const p=P(),s=S.sel,u=p.unit;let t='Hisob',h='';
+ if(s&&s.t==='seg'&&p.shapes[s.s]){const sh=p.shapes[s.s],g=segInfo(sh,s.i);t=`${sh.name}: ${s.i+1}-tomon`;
+  h=`${field('fLen',`Shu tomon uzunligi, ${u}`,g?fmt(g.L):'',1)}<button class="btn pri" data-a="len" style="width:100%">Saqlash</button><p class="note">Ruletkadagi aniq o'lchamni yozing. Burchaklarni barmoq bilan tortib surish ham mumkin.</p>`}
+ else if(s&&s.t==='pt'&&p.shapes[s.s]){t=`${p.shapes[s.s].name}: burchak`;h=`<p class="note">Burchakni barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">Burchakni o'chirish</button></div>`}
+ else if(s&&s.t==='tree'&&p.trees[s.n]){const tr=p.trees[s.n],[ox,oy]=origin();t=tr.kind==='tree'?'Daraxt':'Buta';
+  h=`${field('tName','Nomi',tr.name)}${field('tD',`Toj diametri, ${u}`,fmt(tr.d),1)}<div class="two">${field('tX',`Chap chegaradan, ${u}`,fmt(tr.x-ox),1)}${field('tY',`Yuqori chegaradan, ${u}`,fmt(tr.y-oy),1)}</div>
+  <p class="note">Barmoq bilan tortib surish ham mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
+ else if(s&&s.t==='note'&&p.notes[s.n]){t='Izoh';h=`${field('nT','Matn',p.notes[s.n].t)}<p class="note">Barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
+ else if(s&&s.t==='shape'&&p.shapes[s.s]){const sh=p.shapes[s.s],[ox,oy]=origin(),b=bbox(sh.pts);t=sh.name;
+  if(sh.kind==='plot'){h=`${field('fName','Nomi',sh.name)}<div class="stats"><div class="st"><small>Maydon</small><b>${sotix(area(sh))} sotix</b></div><div class="st"><small>m²</small><b>${m2(area(sh))}</b></div><div class="st"><small>Panjara</small><b>${fmt(perim(sh),'m')} m</b></div></div>
+   <p class="note">Tomon uzunligini o'zgartirish uchun chegara chizig'ini bosing. Burchaklarni tortib surish mumkin.</p><div class="row"><button class="btn dang" data-a="del">Uchastkani o'chirish</button></div>`}
+  else{h=field('fName','Nomi',sh.name)+(sh.rect?`<div class="two">${field('rW',`Eni, ${u}`,fmt(b[2]-b[0]),1)}${field('rH',`Bo'yi, ${u}`,fmt(b[3]-b[1]),1)}</div>`:'')
+   +`<div class="two">${field('rX',`Chap chegaradan, ${u}`,fmt(b[0]-ox),1)}${field('rY',`Yuqori chegaradan, ${u}`,fmt(b[1]-oy),1)}</div>
+   <div class="stats"><div class="st"><small>Maydon</small><b>${m2(area(sh))} m²</b></div><div class="st"><small>Perimetr (bordyur)</small><b>${fmt(perim(sh),'m')} m</b></div></div>
+   <p class="note">Ichini bosib turib barmoq bilan surish mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}}
+ else{S.sel=null;h=summary();const pl=plot();t=pl?`Hisob · ${sotix(area(pl))} sotix`:'Hisob'}
  $('#sheetTitle').textContent=t;$('#sheet').innerHTML=h;if(open!==undefined)setOpen(open)}
 $('#sheetHead').onclick=()=>setOpen(!side.classList.contains('open'));
-$('#sheet').addEventListener('change',e=>{const id=e.target.id,val=e.target.value,p=P(),s=S.sel;
- if(id==='fLen'){const L=parseLen(val);if(L&&s)applyLen(s.s,s.i,L)}
- else if(id==='fH'){const n=parseFloat(val.replace(',','.'));if(n>0){snap();p.h=n;commit()}}
- else if(id==='fName'&&s){snap();p.shapes[s.s].name=val.trim()||'Xona';commit()}
- else if(id==='nT'&&s){snap();p.notes[s.n].t=val.trim()||'Izoh';commit()}
- else if(s&&s.t==='op'){const o=p.ops[s.o];snap();if(id==='oType'){o.type=val;if(val==='win'&&o.h>=2000)o.h=1500;if(val==='door'&&o.h<2000)o.h=2100}else{const L=id==='oOff'?(parseFloat(val.replace(',','.'))>=0?parseLen(val)||0:null):parseLen(val);if(L!==null){if(id==='oW')o.w=L;if(id==='oH')o.h=L;if(id==='oOff')o.off=L}}commit()}});
-$('#sheet').addEventListener('click',e=>{const tr=e.target.closest('tr[data-shape]');if(tr){S.sel={t:'shape',s:+tr.dataset.shape};render();panel(true);return}
- const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=S.sel;
- if(a==='len'){const L=parseLen($('#fLen').value);if(L)applyLen(s.s,s.i,L);else toast('Uzunlik noto\'g\'ri')}
- else if(a==='door'||a==='win')addOp(s.s,s.i,a);else if(a==='del')delSel()});
+$('#sheet').addEventListener('change',e=>{const id=e.target.id,val=e.target.value,p=P(),s=S.sel;if(!s)return;const[ox,oy]=origin();
+ if(id==='fLen'){const L=parseNum(val);if(L)applyLen(s.s,s.i,L);return}
+ if(id==='fName'){snap();p.shapes[s.s].name=val.trim()||K[p.shapes[s.s].kind].t;commit();return}
+ if(id==='nT'){snap();p.notes[s.n].t=val.trim()||'Izoh';commit();return}
+ if(id==='tName'){snap();p.trees[s.n].name=val.trim()||'Daraxt';commit();return}
+ const v=parseNum(val,/X|Y/.test(id));if(v===null){toast('Raqam noto\'g\'ri');panel();return}
+ snap();
+ if(s.t==='tree'){const tr=p.trees[s.n];if(id==='tD')tr.d=v;if(id==='tX')tr.x=ox+v;if(id==='tY')tr.y=oy+v}
+ else if(s.t==='shape'){const sh=p.shapes[s.s],b=bbox(sh.pts);
+  if(sh.rect){let x=b[0]-ox,y=b[1]-oy,w=b[2]-b[0],h=b[3]-b[1];if(id==='rW')w=v;if(id==='rH')h=v;if(id==='rX')x=v;if(id==='rY')y=v;const X0=ox+x,Y0=oy+y;sh.pts=[[X0,Y0],[X0+w,Y0],[X0+w,Y0+h],[X0,Y0+h]]}
+  else{const dx=id==='rX'?ox+v-b[0]:0,dy=id==='rY'?oy+v-b[1]:0;sh.pts=sh.pts.map(q=>[q[0]+dx,q[1]+dy])}}
+ commit()});
+$('#sheet').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=S.sel;
+ if(b.dataset.a==='len'){const L=parseNum($('#fLen').value);if(L)applyLen(s.s,s.i,L);else toast('Uzunlik noto\'g\'ri')}else if(b.dataset.a==='del')delSel()});
 
-/* ---------- dialogs ---------- */
-const D=$('#dlg'),DI=$('#dlgIn');
-D.addEventListener('click',e=>{if(e.target===D)D.hidden=true});
-function ask(title,fields,ok,danger,extra,focusIdx){return new Promise(res=>{DI.onclick=null;
- DI.innerHTML=`<form id="dlgF"><h3>${esc(title)}</h3>${extra||''}${fields.map(f=>`<label class="f${f.big?' big':''}"><span>${esc(f.label)}</span><input id="q_${f.id}" value="${esc(f.value)}" ${f.num?'inputmode="decimal"':''} autocomplete="off"></label>`).join('')}<div class="row end"><button type="button" class="btn" id="dlgNo">Bekor</button><button class="btn ${danger?'dang':'pri'}">${esc(ok||'Saqlash')}</button></div></form>`;
- D.hidden=false;const done=v=>{D.hidden=true;res(v)};$('#dlgNo').onclick=()=>done(null);
- $('#dlgF').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(f=>o[f.id]=$('#q_'+f.id).value);done(o)};
- const fi=DI.querySelectorAll('input')[focusIdx||0];if(fi)setTimeout(()=>fi.focus(),40)})}
+/* ---------- projects ---------- */
 function openProject(id){store.cur=id;undoS=[];S.sel=null;S.drawing=null;save();$('#unit').value=P().unit;$('#lenU').textContent=P().unit;wizUpdate();head();fit();panel(false)}
 function projects(){const L=store.list.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- DI.innerHTML=`<h3>Obyektlar</h3><div class="pl">${L.map(p=>`<button class="pi${p.id===store.cur?' on':''}" data-open="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc([p.addr,p.date,p.shapes.length+' ta xona'].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>
+ DI.innerHTML=`<h3>Obyektlar</h3><div class="pl">${L.map(p=>{const pl=p.shapes.find(s=>s.kind==='plot');return`<button class="pi${p.id===store.cur?' on':''}" data-open="${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc([p.addr,p.date,pl?sotix(area(pl))+' sotix':''].filter(Boolean).join(' · '))}</span></button>`}).join('')}</div>
  <div class="row"><button class="btn pri" data-p="new">+ Yangi obyekt</button><button class="btn" data-p="edit">Nomini o'zgartirish</button><button class="btn dang" data-p="del">O'chirish</button><button class="btn" data-p="x">Yopish</button></div>`;
  D.hidden=false;
  DI.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.open){D.hidden=true;openProject(b.dataset.open);return}
-  const a=b.dataset.p;if(!a)return;
-  if(a==='x'){D.hidden=true;return}
-  if(a==='new'){const r=await ask('Yangi obyekt',[{id:'name',label:'Nomi (masalan: Chilonzor, 9-kvartal)',value:''},{id:'addr',label:'Manzil yoki mijoz',value:''}],'Yaratish');
+  const a=b.dataset.p;if(!a)return;if(a==='x'){D.hidden=true;return}
+  if(a==='new'){const r=await ask('Yangi obyekt',[{id:'name',label:'Nomi (masalan: Qibray, hovli)',value:''},{id:'addr',label:'Manzil yoki mijoz',value:''}],'Yaratish');
    if(r){const np=blank(r.name.trim(),r.addr.trim(),P().unit);store.list.push(np);openProject(np.id)}}
   if(a==='edit'){const p=P(),r=await ask('Obyekt ma\'lumotlari',[{id:'name',label:'Nomi',value:p.name},{id:'addr',label:'Manzil yoki mijoz',value:p.addr},{id:'date',label:'Sana',value:p.date}]);
    if(r){p.name=r.name.trim()||p.name;p.addr=r.addr.trim();p.date=r.date.trim();save();head()}}
-  if(a==='del'){const p=P(),r=await ask(`«${p.name}» o'chirilsinmi?`,[],'O\'chirish',true,'<p class="note">Bu chizmani qaytarib bo\'lmaydi.</p>');
+  if(a==='del'){const p=P(),r=await ask(`«${p.name}» o'chirilsinmi?`,[],'O\'chirish',{danger:1,extra:'<p class="note">Bu chizmani qaytarib bo\'lmaydi.</p>'});
    if(r){store.list=store.list.filter(x=>x.id!==p.id);if(!store.list.length)store.list.push(blank());openProject(store.list[0].id)}}}}
 $('#projBtn').onclick=projects;
 function head(){const p=P();$('#projName').textContent=p.name;$('#projMeta').textContent=[p.addr,p.date].filter(Boolean).join(' · ')||'Bosib nom bering yoki yangi obyekt oching'}
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
-$('#noteBtn').onclick=async()=>{if(!P().shapes.length){toast('Avval xona chizing');return}const r=await ask('Izoh qo\'shish',[{id:'t',label:'Matn (masalan: rozetka, gaz trubasi, balkon)',value:''}],'Qo\'shish');
- if(r&&r.t.trim()){const c=toW(stage.clientWidth/2,stage.clientHeight/2);snap();P().notes.push({x:c[0],y:c[1],t:r.t.trim()});S.sel={t:'note',n:P().notes.length-1};commit(true);toast('Izohni kerakli joyga barmoq bilan suring')}};
 
 /* ---------- export ---------- */
 let expBlob=null;
-$('#expBtn').onclick=()=>{const p=P(),b=bounds();if(!b||!p.shapes.length){toast('Avval xona chizing');return}
- const Wt=1200,pad=90,tbH=120,bw=Math.max(b[2]-b[0],500),bh=Math.max(b[3]-b[1],500);
+$('#expBtn').onclick=()=>{const p=P(),b=bounds();if(!b){toast('Avval uchastka chizing');return}
+ const Wt=1200,pad=90,tbH=130,bw=Math.max(b[2]-b[0],1000),bh=Math.max(b[3]-b[1],1000);
  let k=(Wt-2*pad)/bw;const Hc=Math.min(bh*k,1500);k=Math.min(k,1500/bh);
- const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k};
- const rooms=p.shapes.filter(s=>s.closed),tot=rooms.reduce((a,s)=>a+roomArea(s),0),y0=H-tbH;
- const tb=`<line class="tl" x1="40" y1="${y0}" x2="${Wt-40}" y2="${y0}"/><text class="tt" x="40" y="${y0+42}">${esc(p.name)}</text><text class="ts" x="40" y="${y0+70}">${esc(p.addr)}</text><text class="ts" x="40" y="${y0+96}">O'lchamlar: ${p.unit} · Jami maydon: ${m2(tot)} m² · Shift: ${p.h} mm</text><text class="ts" x="${Wt-40}" y="${y0+42}" text-anchor="end">Sana: ${esc(p.date)}</text><text class="ts" x="${Wt-40}" y="${y0+70}" text-anchor="end">${rooms.map(s=>esc(s.name)+' '+m2(roomArea(s))+' m²').slice(0,3).join(' · ')}</text>`;
+ const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k},y0=H-tbH,pl=plot();
+ const by={};p.shapes.forEach(sh=>{if(sh.kind!=='plot')by[sh.kind]=(by[sh.kind]||0)+area(sh)});const nt=p.trees.filter(t=>t.kind==='tree').length,ns=p.trees.length-nt;
+ const line2=ORDER.filter(k2=>by[k2]).map(k2=>`${K[k2].t} ${m2(by[k2])} m²`).concat(nt?[`Daraxtlar ${nt} ta`]:[],ns?[`Butalar ${ns} ta`]:[]).join(' · ');
+ const tb=`<line class="tl" x1="40" y1="${y0}" x2="${Wt-40}" y2="${y0}"/><text class="tt" x="40" y="${y0+40}">${esc(p.name)}</text><text class="ts" x="${Wt-40}" y="${y0+40}" text-anchor="end">Sana: ${esc(p.date)}</text>
+ <text class="ts" x="40" y="${y0+68}">${esc(p.addr)}${p.addr&&pl?' · ':''}${pl?`Uchastka: ${sotix(area(pl))} sotix (${m2(area(pl))} m²) · Panjara: ${fmt(perim(pl),'m')} m`:''}</text>
+ <text class="ts" x="40" y="${y0+94}">${esc(line2)}</text><text class="ts" x="40" y="${y0+118}">O'lchamlar: ${p.unit}</text>`;
  const prevSel=S.sel,prevD=S.drawing;S.sel=null;S.drawing=null;
  const str=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wt}" height="${H}" viewBox="0 0 ${Wt} ${H}"><style>${EXPCSS}</style><rect width="${Wt}" height="${H}" fill="#fff"/>${scene(v,Wt,H-tbH,{grid:false,ui:false})}${tb}</svg>`;
  S.sel=prevSel;S.drawing=prevD;
@@ -472,6 +558,7 @@ $('#printBtn').onclick=()=>{try{window.print()}catch(e){toast('Chop etish ishlam
 
 /* ---------- controls ---------- */
 $('#undoBtn').onclick=undo;$('#fitBtn').onclick=fit;
+$('#sumBtn').onclick=()=>{S.sel=null;render();panel(true)};
 $('#unit').onchange=e=>{P().unit=e.target.value;$('#lenU').textContent=e.target.value;commit();wizUpdate()};
 document.addEventListener('keydown',e=>{const tag=(document.activeElement||{}).tagName||'',inp=/INPUT|SELECT|TEXTAREA/.test(tag);
  if(e.target.id==='lenIn'){const m={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();go(m[0],m[1])}return}
