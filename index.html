@@ -171,7 +171,7 @@ tfoot td{font-weight:700;border-bottom:0}
  <div id="plc" hidden>
   <div class="plh" id="plInfo"></div>
   <div class="pll" id="plList"></div>
-  <div class="wact" style="margin-top:4px"><label class="chk"><input type="checkbox" id="plMax" checked>Katta o'lcham</label><button class="btn dang" id="plDel" hidden>O'chirish</button><button class="btn" id="plUndo">↶</button><button class="btn pri" id="plDone">Tayyor</button></div>
+  <div class="wact" style="margin-top:4px"><label class="chk"><input type="checkbox" id="plMax">Katta o'lcham</label><button class="btn dang" id="plDel" hidden>O'chirish</button><button class="btn" id="plUndo">↶</button><button class="btn pri" id="plDone">Tayyor</button></div>
  </div>
  <aside id="side">
   <button id="sheetHead"><span id="sheetTitle">Hisob</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -221,6 +221,7 @@ function setProj(o){const i=store.list.findIndex(p=>p.id===store.cur);store.list
 const S={v:{k:.05,x:0,y:0},drawing:null,sel:null};
 let CAT=[];const IMGC={};const catById=id=>CAT.find(p=>p.id===id);
 const money=n=>n?Number(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' so\u2018m':'\u2014';
+function treeD(t){if(t.pid&&!t.own){const cp=catById(t.pid);if(cp){const dd=P().big?(+cp.crown_max||+cp.crown):(+cp.crown||+cp.crown_max);if(dd)return dd*10}}return t.d}
 function smeta(){const g={};P().trees.forEach(t=>{if(!t.pid)return;const cp=catById(t.pid);if(!g[t.pid])g[t.pid]={name:cp?cp.name:t.name,size:cp?cp.size||'':'',price:cp?+cp.price||0:0,n:0};g[t.pid].n++});const rows=Object.values(g);return{rows,total:rows.reduce((a,r)=>a+r.n*r.price,0)}}
 
 /* ---------- geometry ---------- */
@@ -346,7 +347,7 @@ function scene(v,W,H,o){
   if(i===ss&&sh.kind!=='plot'&&plot()){const wb=bbox(sh.pts);ui+=tie(X([ox,wb[1]]),X([wb[0],wb[1]]),fmt(wb[0]-ox))+tie(X([wb[0],oy]),X([wb[0],wb[1]]),fmt(wb[1]-oy))}
   if(i===ss&&(!sh.rect||sh.kind==='plot'))sp.forEach((q,j)=>ui+=`<circle class="hd${sel.t==='pt'&&sel.i===j?' sel':''}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${sel.t==='pt'&&sel.i===j?8:6}"/>`);
  });
- p.trees.forEach((t,i)=>{const c=X([t.x,t.y]),r=Math.max(3,t.d/2*k),on=sel&&sel.t==='tree'&&sel.n===i;
+ p.trees.forEach((t,i)=>{const c=X([t.x,t.y]),r=Math.max(3,treeD(t)/2*k),on=sel&&sel.t==='tree'&&sel.n===i;
   const cp=t.pid&&catById(t.pid),ih=cp&&cp.img_top?(o.img?o.img(cp.img_top):'/_blob/'+encodeURIComponent(cp.img_top)):null;
   tr+=ih?`<image href="${esc(ih)}" x="${f1(c[0]-r)}" y="${f1(c[1]-r)}" width="${f1(2*r)}" height="${f1(2*r)}"/>`:`<path class="${t.kind}" d="${scallop(c,r)}"/><circle class="trunk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Math.min(3.5,Math.max(1.5,r/6)).toFixed(1)}"/>`;
   if(on){ui+=`<circle class="tsel" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r*1.16+4)}"/>`;if(plot())ui+=tie(X([ox,t.y]),c,fmt(t.x-ox))+tie(X([t.x,oy]),c,fmt(t.y-oy))}
@@ -366,7 +367,7 @@ function render(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)retur
  $('#undoBtn').disabled=!undoS.length;const p=P(),empty=!p.shapes.length&&!p.trees.length&&!S.drawing;$('#empty').hidden=!empty;
  const h=$('#hint');h.hidden=empty||!!S.drawing||!!S.sel||PL.on;h.textContent='Obyektni bosing: o\'lchamini o\'zgartirish yoki surish uchun'}
 function bounds(){const p=P();let b=null;const ex=(x,y,r=0)=>{if(!b)b=[x-r,y-r,x+r,y+r];else{b[0]=Math.min(b[0],x-r);b[1]=Math.min(b[1],y-r);b[2]=Math.max(b[2],x+r);b[3]=Math.max(b[3],y+r)}};
- p.shapes.forEach(sh=>sh.pts.forEach(q=>ex(q[0],q[1])));p.trees.forEach(t=>ex(t.x,t.y,t.d/2));p.notes.forEach(n=>ex(n.x,n.y));if(S.drawing)S.drawing.pts.forEach(q=>ex(q[0],q[1]));return b}
+ p.shapes.forEach(sh=>sh.pts.forEach(q=>ex(q[0],q[1])));p.trees.forEach(t=>ex(t.x,t.y,treeD(t)/2));p.notes.forEach(n=>ex(n.x,n.y));if(S.drawing)S.drawing.pts.forEach(q=>ex(q[0],q[1]));return b}
 function fit(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;fitted=true;const b=bounds();
  if(!b){S.v={k:.03,x:W/2,y:H/2};render();return}
  const m=60,bw=Math.max(b[2]-b[0],5000),bh=Math.max(b[3]-b[1],5000),k=clampK(Math.min((W-2*m)/bw,(H-2*m)/bh));
@@ -421,9 +422,9 @@ async function addTree(kind){D.hidden=true;S.sel=null;const u=P().unit,[ox,oy]=o
  const pr=ask(tr?'Daraxt':'Buta',[{id:'name',label:'Nomi (masalan: Olma, Archa, Atirgul)',value:tr?'Daraxt':'Buta'},{id:'d',label:`Toj diametri, ${u}`,value:fmt(tr?4000:1000),num:1},
   {pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:'',num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:'',num:1}]}],'Qo\'shish',{focus:2,
   extra:(CAT.length?`<label class="f"><span>Katalogdan tanlash (narxi smetaga tushadi)</span><select id="catSel"><option value="">— Katalogsiz —</option>${opts}</select></label>`:'')+'<p class="note">Joyi: tanasigacha (markazigacha) bo\'lgan masofa.</p>'});
- const cs=$('#catSel');if(cs)cs.onchange=()=>{pid=cs.value;const p=catById(pid);if(p){$('#q_name').value=p.name;const dd=+p.crown_max||+p.crown;if(dd)$('#q_d').value=fmt(dd*10)}};
+ const cs=$('#catSel');if(cs)cs.onchange=()=>{pid=cs.value;const p=catById(pid);if(p){$('#q_name').value=p.name;const dd=+p.crown||+p.crown_max;if(dd)$('#q_d').value=fmt(dd*10)}};
  const r=await pr;if(!r)return;const d=parseNum(r.d),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!d||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
- snap();const rec={kind,name:r.name.trim()||(tr?'Daraxt':'Buta'),d,x:ox+x,y:oy+y};if(pid)rec.pid=pid;P().trees.push(rec);commit();toast('Qo\'shildi. Yana qo\'shish uchun «Qo\'shish»ni bosing')}
+ snap();const rec={kind,name:r.name.trim()||(tr?'Daraxt':'Buta'),d,x:ox+x,y:oy+y};if(pid){rec.pid=pid;const cp=catById(pid),cd=cp&&(+cp.crown||+cp.crown_max)*10;if(cd&&Math.abs(cd-d)>1)rec.own=true}P().trees.push(rec);commit();toast('Qo\'shildi. Yana qo\'shish uchun «Qo\'shish»ni bosing')}
 async function addNote(){D.hidden=true;const r=await ask('Izoh',[{id:'t',label:'Matn (masalan: quduq, elektr ustuni, qiyalik)',value:''}],'Qo\'shish');
  if(r&&r.t.trim()){const c=toW(stage.clientWidth/2,stage.clientHeight/2);snap();P().notes.push({x:c[0],y:c[1],t:r.t.trim()});S.sel={t:'note',n:P().notes.length-1};commit(true);toast('Izohni kerakli joyga barmoq bilan suring')}}
 $('#addBtn').onclick=()=>{DI.onclick=null;
@@ -453,9 +454,9 @@ $('#wCancel').onclick=()=>{S.drawing=null;wizUpdate();fit()};
 
 /* ---------- place trees mode ---------- */
 const PL={on:false,pick:null};
-function plItems(){const mx=$('#plMax').checked;return CAT.map(p=>{const d=(mx?(+p.crown_max||+p.crown):(+p.crown||+p.crown_max))||100;return{key:p.id,pid:p.id,name:p.name,kind:'tree',d:d*10,img:p.img_top,price:+p.price||0}})
+function plItems(){const mx=!!P().big;return CAT.map(p=>{const d=(mx?(+p.crown_max||+p.crown):(+p.crown||+p.crown_max))||100;return{key:p.id,pid:p.id,name:p.name,kind:'tree',d:d*10,img:p.img_top,price:+p.price||0}})
  .concat([{key:'g-tree',name:'Daraxt',kind:'tree',d:4000},{key:'g-shrub',name:'Buta',kind:'shrub',d:1000}])}
-function plRender(){const it=plItems();if(!it.some(i=>i.key===PL.pick))PL.pick=it[0].key;
+function plRender(){$('#plMax').checked=!!P().big;const it=plItems();if(!it.some(i=>i.key===PL.pick))PL.pick=it[0].key;
  $('#plList').innerHTML=it.map(i=>`<button class="pc${i.key===PL.pick?' on':''}" data-pk="${esc(i.key)}">${i.img?`<img src="/_blob/${encodeURIComponent(i.img)}" alt="">`:`<i class="${i.kind==='shrub'?'sh':''}"></i>`}<b>${esc(i.name)}</b><small>⌀ ${fmt(i.d)} ${P().unit}${i.price?' · '+esc(money(i.price)):''}</small></button>`).join('');plInfo()}
 function plInfo(){const sm=smeta(),n=P().trees.length,s=S.sel&&S.sel.t==='tree'?P().trees[S.sel.n]:null;
  $('#plInfo').textContent=s?`Tanlangan: ${s.name}. Barmoq bilan suring`:`Tanlang va chizmaga bosing · ${n} ta joylangan${sm.total?' · '+money(sm.total):''}`;$('#plDel').hidden=!s}
@@ -465,7 +466,7 @@ function plPlace(q){const p=P();for(let i=p.trees.length-1;i>=0;i--){const c=T([
  const it=plItems().find(i=>i.key===PL.pick);if(!it)return;const w=toW(q[0],q[1]),rd=v=>Math.round(v/100)*100;
  snap();const rec={kind:it.kind,name:it.name,d:it.d,x:rd(w[0]),y:rd(w[1])};if(it.pid)rec.pid=it.pid;p.trees.push(rec);save();render();plInfo()}
 $('#plList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;PL.pick=b.dataset.pk;S.sel=null;render();plRender()};
-$('#plMax').onchange=plRender;$('#plUndo').onclick=()=>{undo();plRender()};$('#plDone').onclick=()=>plOpen(false);
+$('#plMax').onchange=e=>{P().big=e.target.checked;save();render();plRender()};$('#plUndo').onclick=()=>{undo();plRender()};$('#plDone').onclick=()=>plOpen(false);
 $('#plDel').onclick=()=>{if(S.sel&&S.sel.t==='tree'){delSel();plInfo()}};
 $('#plantBtn').onclick=()=>plOpen(true);
 
@@ -483,7 +484,7 @@ function undo(){if(!undoS.length)return;setProj(JSON.parse(undoS.pop()));S.sel=n
 /* ---------- hit test ---------- */
 function hit(sx,sy){const p=P(),s=S.sel,ss=s&&s.s!==undefined?s.s:-1,w=toW(sx,sy);
  for(let i=p.notes.length-1;i>=0;i--){const q=T([p.notes[i].x,p.notes[i].y]),wd=p.notes[i].t.length*7.5+16;if(sx>q[0]-10&&sx<q[0]+wd&&Math.abs(sy-q[1])<14)return{t:'note',n:i}}
- let bt=null,bd=1e9;p.trees.forEach((t,i)=>{const c=T([t.x,t.y]),d=Math.hypot(c[0]-sx,c[1]-sy),r=Math.max(16,t.d/2*S.v.k);if(d<r&&d<bd){bd=d;bt={t:'tree',n:i}}});if(bt)return bt;
+ let bt=null,bd=1e9;p.trees.forEach((t,i)=>{const c=T([t.x,t.y]),d=Math.hypot(c[0]-sx,c[1]-sy),r=Math.max(16,treeD(t)/2*S.v.k);if(d<r&&d<bd){bd=d;bt={t:'tree',n:i}}});if(bt)return bt;
  if(ss>=0&&p.shapes[ss]){const sh=p.shapes[ss];if(!sh.rect||sh.kind==='plot'){for(let i=0;i<sh.pts.length;i++){const q=T(sh.pts[i]);if(Math.hypot(q[0]-sx,q[1]-sy)<16)return{t:'pt',s:ss,i}}
   let b=null,d0=16;segs(sh).forEach(([a,c],i)=>{const d=dseg(sx,sy,T(a),T(c));if(d<d0){d0=d;b={t:'seg',s:ss,i}}});if(b)return b}}
  const order=p.shapes.map((sh,i)=>({sh,i})).sort((a,b)=>ORDER.indexOf(b.sh.kind)-ORDER.indexOf(a.sh.kind));
@@ -536,7 +537,7 @@ function panel(open){const p=P(),s=S.sel,u=p.unit;let t='Hisob',h='';
   h=`${field('fLen',`Shu tomon uzunligi, ${u}`,g?fmt(g.L):'',1)}<button class="btn pri" data-a="len" style="width:100%">Saqlash</button><p class="note">Ruletkadagi aniq o'lchamni yozing. Burchaklarni barmoq bilan tortib surish ham mumkin.</p>`}
  else if(s&&s.t==='pt'&&p.shapes[s.s]){t=`${p.shapes[s.s].name}: burchak`;h=`<p class="note">Burchakni barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">Burchakni o'chirish</button></div>`}
  else if(s&&s.t==='tree'&&p.trees[s.n]){const tr=p.trees[s.n],[ox,oy]=origin();t=tr.kind==='tree'?'Daraxt':'Buta';
-  h=`${field('tName','Nomi',tr.name)}${field('tD',`Toj diametri, ${u}`,fmt(tr.d),1)}<div class="two">${field('tX',`Chap chegaradan, ${u}`,fmt(tr.x-ox),1)}${field('tY',`Yuqori chegaradan, ${u}`,fmt(tr.y-oy),1)}</div>
+  h=`${field('tName','Nomi',tr.name)}${field('tD',`Toj diametri, ${u}`,fmt(treeD(tr)),1)}<div class="two">${field('tX',`Chap chegaradan, ${u}`,fmt(tr.x-ox),1)}${field('tY',`Yuqori chegaradan, ${u}`,fmt(tr.y-oy),1)}</div>
   ${tr.pid&&catById(tr.pid)?`<p class="note">Katalogdan: <b>${esc(catById(tr.pid).name)}</b> · ${esc(catById(tr.pid).size||'')} · ${esc(money(catById(tr.pid).price))}</p>`:''}<p class="note">Barmoq bilan tortib surish ham mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
  else if(s&&s.t==='note'&&p.notes[s.n]){t='Izoh';h=`${field('nT','Matn',p.notes[s.n].t)}<p class="note">Barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
  else if(s&&s.t==='shape'&&p.shapes[s.s]){const sh=p.shapes[s.s],[ox,oy]=origin(),b=bbox(sh.pts);t=sh.name;
@@ -556,7 +557,7 @@ $('#sheet').addEventListener('change',e=>{const id=e.target.id,val=e.target.valu
  if(id==='tName'){snap();p.trees[s.n].name=val.trim()||'Daraxt';commit();return}
  const v=parseNum(val,/X|Y/.test(id));if(v===null){toast('Raqam noto\'g\'ri');panel();return}
  snap();
- if(s.t==='tree'){const tr=p.trees[s.n];if(id==='tD')tr.d=v;if(id==='tX')tr.x=ox+v;if(id==='tY')tr.y=oy+v}
+ if(s.t==='tree'){const tr=p.trees[s.n];if(id==='tD'){tr.d=v;tr.own=true};if(id==='tX')tr.x=ox+v;if(id==='tY')tr.y=oy+v}
  else if(s.t==='shape'){const sh=p.shapes[s.s],b=bbox(sh.pts);
   if(sh.rect){let x=b[0]-ox,y=b[1]-oy,w=b[2]-b[0],h=b[3]-b[1];if(id==='rW')w=v;if(id==='rH')h=v;if(id==='rX')x=v;if(id==='rY')y=v;const X0=ox+x,Y0=oy+y;sh.pts=[[X0,Y0],[X0+w,Y0],[X0+w,Y0+h],[X0,Y0+h]]}
   else{const dx=id==='rX'?ox+v-b[0]:0,dy=id==='rY'?oy+v-b[1]:0;sh.pts=sh.pts.map(q=>[q[0]+dx,q[1]+dy])}}
