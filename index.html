@@ -535,7 +535,8 @@ function head(){const p=P();$('#projName').textContent=p.name;$('#projMeta').tex
 
 /* ---------- export ---------- */
 let expBlob=null;
-$('#expBtn').onclick=()=>{const p=P(),b=bounds();if(!b){toast('Avval uchastka chizing');return}
+$('#expBtn').onclick=()=>{if(S.drawing){if(S.drawing.pts.length>=3)finish();else{toast('Chegara hali tugamagan: kamida 3 ta tomon yozing va «Yopish»ni bosing');return}}
+ const p=P(),b=bounds();if(!b||(!p.shapes.length&&!p.trees.length)){toast('Chizma bo\'sh. Avval uchastka chizing');return}
  const Wt=1200,pad=90,tbH=130,bw=Math.max(b[2]-b[0],1000),bh=Math.max(b[3]-b[1],1000);
  let k=(Wt-2*pad)/bw;const Hc=Math.min(bh*k,1500);k=Math.min(k,1500/bh);
  const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k},y0=H-tbH,pl=plot();
