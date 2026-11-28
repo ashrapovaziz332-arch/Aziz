@@ -82,16 +82,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.dang{color:var(--red)}
 .btn.link{border:0;background:none;color:var(--acc);padding:0 4px;white-space:normal;text-align:left}
 .btn:disabled{opacity:.45;cursor:default}
+#plc{grid-area:wiz;background:var(--panel);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.plh{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pll{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;gap:6px;overflow-x:auto;padding:6px 1px;scroll-snap-type:x proximity}
+.pc{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 10px 6px 6px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;line-height:1.2;scroll-snap-align:start;min-height:54px}
+.pc.on{border-color:var(--acc);background:var(--soft);box-shadow:inset 0 0 0 2px var(--acc)}
+.pc img,.pc i{width:40px;height:40px;object-fit:contain;border-radius:50%;display:block;grid-row:1/3}
+.pc i{background:radial-gradient(circle,#a6d684 58%,#4e8f35 60%,#4e8f35 64%,transparent 66%)}.pc i.sh{transform:scale(.6)}
+.pc b{font-size:14px;font-weight:600;white-space:nowrap}.pc small{color:var(--muted);font-size:13px;white-space:nowrap}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;font-weight:600}
+.chk input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--acc)}
 #side{grid-area:side;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #sheetHead{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px;min-height:44px;text-align:left;gap:8px}
 .chev{transition:transform .2s;color:var(--muted);flex:none}
 #side.open .chev{transform:rotate(180deg)}
 #sheet{display:none;max-height:42svh;overflow:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
 #side.open #sheet{display:block}
-#tools{grid-area:tools;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg)}
+#tools{grid-area:tools;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg)}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;background:none;border:0;border-radius:12px;font-size:13px;color:var(--muted);min-height:52px}
 .tb:disabled{opacity:.35}
-.tb.add{flex-direction:row;gap:6px;background:var(--acc);color:var(--accInk);font-size:16px;font-weight:700;white-space:nowrap}
+.tb.add{background:var(--acc);color:var(--accInk);font-weight:700}
+.tb.add2{background:var(--soft);color:var(--acc);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--acc)}
 .f{display:grid;gap:4px;margin:10px 0}
 .f span{font-size:13px;color:var(--muted)}
 input,select{font:16px var(--ui);min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
@@ -157,12 +168,18 @@ tfoot td{font-weight:700;border-bottom:0}
   </div>
   <div class="wact"><button class="btn" id="wBack">↶ Oxirgisini o'chirish</button><button class="btn pri" id="wClose">Yopish</button><button class="btn dang" id="wCancel">Bekor</button></div>
  </div>
+ <div id="plc" hidden>
+  <div class="plh" id="plInfo"></div>
+  <div class="pll" id="plList"></div>
+  <div class="wact" style="margin-top:4px"><label class="chk"><input type="checkbox" id="plMax" checked>Katta o'lcham</label><button class="btn dang" id="plDel" hidden>O'chirish</button><button class="btn" id="plUndo">↶</button><button class="btn pri" id="plDone">Tayyor</button></div>
+ </div>
  <aside id="side">
   <button id="sheetHead"><span id="sheetTitle">Hisob</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
   <div id="sheet"></div>
  </aside>
  <nav id="tools">
   <button class="tb add" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>Qo'shish</button>
+  <button class="tb add2" id="plantBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="7"/><path d="M12 10v11"/></svg>Daraxtlar</button>
   <button class="tb" id="undoBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Orqaga</button>
   <button class="tb" id="sumBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Hisob</button>
   <button class="tb" id="fitBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Butun</button>
@@ -202,6 +219,9 @@ let undoS=[];
 function snap(){undoS.push(JSON.stringify(P()));if(undoS.length>80)undoS.shift()}
 function setProj(o){const i=store.list.findIndex(p=>p.id===store.cur);store.list[i]=o}
 const S={v:{k:.05,x:0,y:0},drawing:null,sel:null};
+let CAT=[];const IMGC={};const catById=id=>CAT.find(p=>p.id===id);
+const money=n=>n?Number(n).toLocaleString('ru-RU').replace(/\s/g,' ')+' so\u2018m':'\u2014';
+function smeta(){const g={};P().trees.forEach(t=>{if(!t.pid)return;const cp=catById(t.pid);if(!g[t.pid])g[t.pid]={name:cp?cp.name:t.name,size:cp?cp.size||'':'',price:cp?+cp.price||0:0,n:0};g[t.pid].n++});const rows=Object.values(g);return{rows,total:rows.reduce((a,r)=>a+r.n*r.price,0)}}
 
 /* ---------- geometry ---------- */
 const len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -327,9 +347,10 @@ function scene(v,W,H,o){
   if(i===ss&&(!sh.rect||sh.kind==='plot'))sp.forEach((q,j)=>ui+=`<circle class="hd${sel.t==='pt'&&sel.i===j?' sel':''}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${sel.t==='pt'&&sel.i===j?8:6}"/>`);
  });
  p.trees.forEach((t,i)=>{const c=X([t.x,t.y]),r=Math.max(3,t.d/2*k),on=sel&&sel.t==='tree'&&sel.n===i;
-  tr+=`<path class="${t.kind}" d="${scallop(c,r)}"/><circle class="trunk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Math.min(3.5,Math.max(1.5,r/6)).toFixed(1)}"/>`;
+  const cp=t.pid&&catById(t.pid),ih=cp&&cp.img_top?(o.img?o.img(cp.img_top):'/_blob/'+encodeURIComponent(cp.img_top)):null;
+  tr+=ih?`<image href="${esc(ih)}" x="${f1(c[0]-r)}" y="${f1(c[1]-r)}" width="${f1(2*r)}" height="${f1(2*r)}"/>`:`<path class="${t.kind}" d="${scallop(c,r)}"/><circle class="trunk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Math.min(3.5,Math.max(1.5,r/6)).toFixed(1)}"/>`;
   if(on){ui+=`<circle class="tsel" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r*1.16+4)}"/>`;if(plot())ui+=tie(X([ox,t.y]),c,fmt(t.x-ox))+tie(X([t.x,oy]),c,fmt(t.y-oy))}
-  if(r>5||on)lb+=`<text class="tn" x="${f1(c[0])}" y="${f1(c[1]+r*1.16+14)}">${esc(t.name)}</text>`});
+  if(r>14||on)lb+=`<text class="tn" x="${f1(c[0])}" y="${f1(c[1]+r*1.16+14)}">${esc(t.name)}</text>`});
  p.notes.forEach((nt,i)=>{const q=X([nt.x,nt.y]),c=sel&&sel.t==='note'&&sel.n===i?' on2':'';lb+=`<circle class="nm" cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.5"/><text class="nt${c}" x="${f1(q[0]+8)}" y="${f1(q[1])}">${esc(nt.t)}</text>`});
  if(o.ui&&S.drawing){const ps=S.drawing.pts,sp=ps.map(X);
   if(sp.length>1)ui+=`<polyline class="drw" points="${sp.map(pt).join(' ')}"/>`;
@@ -343,7 +364,7 @@ function scene(v,W,H,o){
 let fitted=false;
 function render(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=scene(S.v,W,H,{grid:true,ui:true});
  $('#undoBtn').disabled=!undoS.length;const p=P(),empty=!p.shapes.length&&!p.trees.length&&!S.drawing;$('#empty').hidden=!empty;
- const h=$('#hint');h.hidden=empty||!!S.drawing||!!S.sel;h.textContent='Obyektni bosing: o\'lchamini o\'zgartirish yoki surish uchun'}
+ const h=$('#hint');h.hidden=empty||!!S.drawing||!!S.sel||PL.on;h.textContent='Obyektni bosing: o\'lchamini o\'zgartirish yoki surish uchun'}
 function bounds(){const p=P();let b=null;const ex=(x,y,r=0)=>{if(!b)b=[x-r,y-r,x+r,y+r];else{b[0]=Math.min(b[0],x-r);b[1]=Math.min(b[1],y-r);b[2]=Math.max(b[2],x+r);b[3]=Math.max(b[3],y+r)}};
  p.shapes.forEach(sh=>sh.pts.forEach(q=>ex(q[0],q[1])));p.trees.forEach(t=>ex(t.x,t.y,t.d/2));p.notes.forEach(n=>ex(n.x,n.y));if(S.drawing)S.drawing.pts.forEach(q=>ex(q[0],q[1]));return b}
 function fit(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;fitted=true;const b=bounds();
@@ -383,7 +404,7 @@ const nameFor=kind=>{const n=P().shapes.filter(s=>s.kind===kind).length;return K
 async function addPlot(how){D.hidden=true;S.sel=null;const u=P().unit;
  if(how==='rect'){const r=await ask('To\'rtburchak uchastka',[{pair:[{id:'w',label:`Eni (chapdan o'ngga), ${u}`,value:'',num:1},{id:'h',label:`Bo'yi (tepadan pastga), ${u}`,value:'',num:1}]}],'Chizish');
   if(!r)return;const w=parseNum(r.w),h=parseNum(r.h);if(!w||!h){toast('Eni va bo\'yini to\'g\'ri yozing');return addPlot('rect')}
-  snap();P().shapes.unshift({kind:'plot',name:'Uchastka',rect:true,pts:[[0,0],[w,0],[w,h],[0,h]]});commit();fit();toast(`Uchastka: ${sotix(w*h)} sotix. Endi «Qo'shish»ni bosing`);return}
+  snap();P().shapes.unshift({kind:'plot',name:'Uchastka',rect:true,pts:[[0,0],[w,0],[w,h],[0,h]]});commit();fit();toast(`Uchastka: ${sotix(w*h)} sotix. Endi «Daraxtlar» yoki «Qo'shish»ni bosing`);return}
  startWiz([0,0],'plot','Uchastka')}
 async function addKind(kind){D.hidden=true;S.sel=null;const u=P().unit,d=K[kind],[ox,oy]=origin();
  const r=await ask(d.t,[{id:'name',label:'Nomi',value:nameFor(kind)},{pair:[{id:'w',label:`Eni, ${u}`,value:fmt(d.w),num:1},{id:'h',label:`Bo'yi, ${u}`,value:fmt(d.h),num:1}]},
@@ -395,11 +416,14 @@ async function addKind(kind){D.hidden=true;S.sel=null;const u=P().unit,d=K[kind]
  const w=parseNum(r.w),h=parseNum(r.h),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!w||!h||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
  const X0=ox+x,Y0=oy+y;snap();P().shapes.push({kind,name:r.name.trim()||nameFor(kind),rect:true,pts:[[X0,Y0],[X0+w,Y0],[X0+w,Y0+h],[X0,Y0+h]]});
  S.sel={t:'shape',s:P().shapes.length-1};commit(false);fit();toast(`${K[kind].t}: ${m2(w*h)} m²`)}
-async function addTree(kind){D.hidden=true;S.sel=null;const u=P().unit,[ox,oy]=origin(),tr=kind==='tree';
- const r=await ask(tr?'Daraxt':'Buta',[{id:'name',label:'Nomi (masalan: Olma, Archa, Atirgul)',value:tr?'Daraxt':'Buta'},{id:'d',label:`Toj diametri, ${u}`,value:fmt(tr?4000:1000),num:1},
-  {pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:'',num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:'',num:1}]}],'Qo\'shish',{focus:2,extra:'<p class="note">Joyi: tanasigacha (markazigacha) bo\'lgan masofa.</p>'});
- if(!r)return;const d=parseNum(r.d),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!d||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
- snap();P().trees.push({kind,name:r.name.trim()||(tr?'Daraxt':'Buta'),d,x:ox+x,y:oy+y});commit();toast('Qo\'shildi. Yana qo\'shish uchun «Qo\'shish»ni bosing')}
+async function addTree(kind){D.hidden=true;S.sel=null;const u=P().unit,[ox,oy]=origin(),tr=kind==='tree';let pid='';
+ const opts=CAT.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.size?' · '+esc(p.size):''}${p.price?' · '+esc(money(p.price)):''}</option>`).join('');
+ const pr=ask(tr?'Daraxt':'Buta',[{id:'name',label:'Nomi (masalan: Olma, Archa, Atirgul)',value:tr?'Daraxt':'Buta'},{id:'d',label:`Toj diametri, ${u}`,value:fmt(tr?4000:1000),num:1},
+  {pair:[{id:'x',label:`Chap chegaradan, ${u}`,value:'',num:1},{id:'y',label:`Yuqori chegaradan, ${u}`,value:'',num:1}]}],'Qo\'shish',{focus:2,
+  extra:(CAT.length?`<label class="f"><span>Katalogdan tanlash (narxi smetaga tushadi)</span><select id="catSel"><option value="">— Katalogsiz —</option>${opts}</select></label>`:'')+'<p class="note">Joyi: tanasigacha (markazigacha) bo\'lgan masofa.</p>'});
+ const cs=$('#catSel');if(cs)cs.onchange=()=>{pid=cs.value;const p=catById(pid);if(p){$('#q_name').value=p.name;const dd=+p.crown_max||+p.crown;if(dd)$('#q_d').value=fmt(dd*10)}};
+ const r=await pr;if(!r)return;const d=parseNum(r.d),x=parseNum(r.x,1),y=parseNum(r.y,1);if(!d||x===null||y===null){toast('O\'lchamlarni to\'g\'ri yozing');return}
+ snap();const rec={kind,name:r.name.trim()||(tr?'Daraxt':'Buta'),d,x:ox+x,y:oy+y};if(pid)rec.pid=pid;P().trees.push(rec);commit();toast('Qo\'shildi. Yana qo\'shish uchun «Qo\'shish»ni bosing')}
 async function addNote(){D.hidden=true;const r=await ask('Izoh',[{id:'t',label:'Matn (masalan: quduq, elektr ustuni, qiyalik)',value:''}],'Qo\'shish');
  if(r&&r.t.trim()){const c=toW(stage.clientWidth/2,stage.clientHeight/2);snap();P().notes.push({x:c[0],y:c[1],t:r.t.trim()});S.sel={t:'note',n:P().notes.length-1};commit(true);toast('Izohni kerakli joyga barmoq bilan suring')}}
 $('#addBtn').onclick=()=>{DI.onclick=null;
@@ -421,11 +445,29 @@ function go(dx,dy){const L=parseNum($('#lenIn').value);if(!L){toast('Avval uzunl
  if(ps.length>=3&&same(q,ps[0])){finish();return}ps.push(q);wizUpdate();fit()}
 function finish(){const d=S.drawing;if(!d||d.pts.length<3){toast('Kamida 3 ta tomon kerak');return}
  snap();const sh={kind:d.kind,name:d.name,pts:d.pts.map(q=>[q[0],q[1]])};if(d.kind==='plot')P().shapes.unshift(sh);else P().shapes.push(sh);S.drawing=null;
- wizUpdate();commit();fit();toast(d.kind==='plot'?`Uchastka: ${sotix(area(sh))} sotix. Endi «Qo'shish»ni bosing`:`${d.name}: ${m2(area(sh))} m²`)}
+ wizUpdate();commit();fit();toast(d.kind==='plot'?`Uchastka: ${sotix(area(sh))} sotix. Endi «Daraxtlar» yoki «Qo'shish»ni bosing`:`${d.name}: ${m2(area(sh))} m²`)}
 document.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>e.preventDefault());b.onclick=()=>{const[dx,dy]=b.dataset.dir.split(',').map(Number);go(dx,dy)}});
 $('#wBack').onclick=()=>{const ps=S.drawing.pts;if(ps.length>1)ps.pop();wizUpdate();fit()};
 $('#wClose').onclick=finish;
 $('#wCancel').onclick=()=>{S.drawing=null;wizUpdate();fit()};
+
+/* ---------- place trees mode ---------- */
+const PL={on:false,pick:null};
+function plItems(){const mx=$('#plMax').checked;return CAT.map(p=>{const d=(mx?(+p.crown_max||+p.crown):(+p.crown||+p.crown_max))||100;return{key:p.id,pid:p.id,name:p.name,kind:'tree',d:d*10,img:p.img_top,price:+p.price||0}})
+ .concat([{key:'g-tree',name:'Daraxt',kind:'tree',d:4000},{key:'g-shrub',name:'Buta',kind:'shrub',d:1000}])}
+function plRender(){const it=plItems();if(!it.some(i=>i.key===PL.pick))PL.pick=it[0].key;
+ $('#plList').innerHTML=it.map(i=>`<button class="pc${i.key===PL.pick?' on':''}" data-pk="${esc(i.key)}">${i.img?`<img src="/_blob/${encodeURIComponent(i.img)}" alt="">`:`<i class="${i.kind==='shrub'?'sh':''}"></i>`}<b>${esc(i.name)}</b><small>⌀ ${fmt(i.d)} ${P().unit}${i.price?' · '+esc(money(i.price)):''}</small></button>`).join('');plInfo()}
+function plInfo(){const sm=smeta(),n=P().trees.length,s=S.sel&&S.sel.t==='tree'?P().trees[S.sel.n]:null;
+ $('#plInfo').textContent=s?`Tanlangan: ${s.name}. Barmoq bilan suring`:`Tanlang va chizmaga bosing · ${n} ta joylangan${sm.total?' · '+money(sm.total):''}`;$('#plDel').hidden=!s}
+function plOpen(o){if(o&&!plot()){toast('Avval uchastka chizing');return}PL.on=o;S.sel=null;$('#plc').hidden=!o;$('#tools').hidden=o;$('#side').hidden=o;if(o){plRender();toast('O\'simlikni tanlang va chizmaning kerakli joyiga bosing')}panel();requestAnimationFrame(fit)}
+function plPlace(q){const p=P();for(let i=p.trees.length-1;i>=0;i--){const c=T([p.trees[i].x,p.trees[i].y]);if(Math.hypot(c[0]-q[0],c[1]-q[1])<16){S.sel={t:'tree',n:i};render();plInfo();return}}
+ if(S.sel){S.sel=null;render();plInfo();return}
+ const it=plItems().find(i=>i.key===PL.pick);if(!it)return;const w=toW(q[0],q[1]),rd=v=>Math.round(v/100)*100;
+ snap();const rec={kind:it.kind,name:it.name,d:it.d,x:rd(w[0]),y:rd(w[1])};if(it.pid)rec.pid=it.pid;p.trees.push(rec);save();render();plInfo()}
+$('#plList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;PL.pick=b.dataset.pk;S.sel=null;render();plRender()};
+$('#plMax').onchange=plRender;$('#plUndo').onclick=()=>{undo();plRender()};$('#plDone').onclick=()=>plOpen(false);
+$('#plDel').onclick=()=>{if(S.sel&&S.sel.t==='tree'){delSel();plInfo()}};
+$('#plantBtn').onclick=()=>plOpen(true);
 
 /* ---------- edits ---------- */
 function applyLen(si,i,nl){const sh=P().shapes[si],ps=sh.pts,n=ps.length;snap();sh.rect=false;
@@ -435,7 +477,7 @@ function applyLen(si,i,nl){const sh=P().shapes[si],ps=sh.pts,n=ps.length;snap();
 function delSel(){const s=S.sel,p=P();if(!s)return;snap();
  if(s.t==='tree')p.trees.splice(s.n,1);else if(s.t==='note')p.notes.splice(s.n,1);
  else if(s.t==='pt'){if(p.shapes[s.s].pts.length>3){p.shapes[s.s].pts.splice(s.i,1);p.shapes[s.s].rect=false}else p.shapes.splice(s.s,1)}else p.shapes.splice(s.s,1);S.sel=null;commit()}
-function commit(open){save();render();panel(open);head()}
+function commit(open){save();render();panel(open);head();if(PL.on)plInfo()}
 function undo(){if(!undoS.length)return;setProj(JSON.parse(undoS.pop()));S.sel=null;commit()}
 
 /* ---------- hit test ---------- */
@@ -456,12 +498,13 @@ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1
 svg.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(_){}const q=rel(e);ptrs.set(e.pointerId,q);
  if(ptrs.size===2){const[a,b]=[...ptrs.values()];G={t:'pinch',d:dist(a,b)||1,m:mid(a,b),v:{...S.v}};return}
  G={t:'tap',s:q,last:q,moved:false,tg:null};const s=S.sel;
- if(!S.drawing&&s){const h=hit(q[0],q[1]),p=P();
+ const h0=!S.drawing&&hit(q[0],q[1]);if(h0&&h0.t==='tree')G.tg=h0;
+ else if(!S.drawing&&s&&!PL.on){const h=h0,p=P();
   if(h&&h.t==='pt')G.tg=h;else if(h&&(h.t==='tree'||h.t==='note')&&h.t===s.t&&h.n===s.n)G.tg=h;
   else if(s.t==='shape'&&p.shapes[s.s]&&p.shapes[s.s].kind!=='plot'&&inPoly(toW(q[0],q[1]),p.shapes[s.s].pts))G.tg={t:'move',s:s.s,w:toW(q[0],q[1])}}});
 svg.addEventListener('pointermove',e=>{const q=rel(e);if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,q);if(!G)return;
  if(G.t==='pinch'){if(ptrs.size<2)return;const[a,b]=[...ptrs.values()],k=clampK(G.v.k*dist(a,b)/G.d),m=mid(a,b),wx=(G.m[0]-G.v.x)/G.v.k,wy=(G.m[1]-G.v.y)/G.v.k;S.v={k,x:m[0]-wx*k,y:m[1]-wy*k};render();return}
- if(!G.moved&&dist(q,G.s)>7){G.moved=true;if(G.tg){snap();if(G.tg.t==='pt'){S.sel=G.tg;P().shapes[G.tg.s].rect=false}}}
+ if(!G.moved&&dist(q,G.s)>7){G.moved=true;if(G.tg){snap();if(G.tg.t==='tree')S.sel=G.tg;if(G.tg.t==='pt'){S.sel=G.tg;P().shapes[G.tg.s].rect=false}}}
  if(!G.moved)return;
  if(G.tg)drag(G.tg,q);else{S.v.x+=q[0]-G.last[0];S.v.y+=q[1]-G.last[1]}
  G.last=q;render()});
@@ -475,7 +518,7 @@ function drag(tg,q){const p=P(),w=toW(q[0],q[1]),s=step(),rd=v=>Math.round(v/s)*
  else if(tg.t==='move'){const dx=w[0]-tg.w[0],dy=w[1]-tg.w[1];tg.w=w;p.shapes[tg.s].pts=p.shapes[tg.s].pts.map(v=>[v[0]+dx,v[1]+dy])}
  else if(tg.t==='tree'){p.trees[tg.n].x=rd(w[0]);p.trees[tg.n].y=rd(w[1])}
  else if(tg.t==='note'){p.notes[tg.n].x=w[0];p.notes[tg.n].y=w[1]}}
-function tap(q){if(S.drawing){toast('Uzunlikni yozib, strelkani bosing');return}S.sel=hit(q[0],q[1]);render();panel(!!S.sel)}
+function tap(q){if(S.drawing){toast('Uzunlikni yozib, strelkani bosing');return}if(PL.on){plPlace(q);return}S.sel=hit(q[0],q[1]);render();panel(!!S.sel)}
 
 /* ---------- side panel ---------- */
 const side=$('#side');
@@ -486,6 +529,7 @@ function summary(){const p=P(),pl=plot(),by={};p.shapes.forEach(sh=>{if(sh.kind!
  let h=pl?`<div class="stats"><div class="st"><small>Uchastka</small><b>${sotix(area(pl))} sotix</b></div><div class="st"><small>Maydon</small><b>${m2(area(pl))} m²</b></div><div class="st"><small>Panjara uzunligi</small><b>${fmt(perim(pl),'m')} m</b></div></div>`:`<p class="note">Hali uchastka yo'q. «Qo'shish»ni bosing.</p>`;
  const rows=ORDER.filter(k=>by[k]).map(k=>`<tr><td><span class="sw" style="background:${SW[k]}"></span>${K[k].t}</td><td class="n">${m2(by[k])} m²</td></tr>`).join('');
  if(rows||p.trees.length)h+=`<table><thead><tr><th>Obyekt</th><th class="n">Hajmi</th></tr></thead><tbody>${rows}${nt?`<tr><td><span class="sw" style="background:var(--tree)"></span>Daraxtlar</td><td class="n">${nt} ta</td></tr>`:''}${ns?`<tr><td><span class="sw" style="background:var(--shrub)"></span>Butalar</td><td class="n">${ns} ta</td></tr>`:''}</tbody>${pl&&used?`<tfoot><tr><td>Bo'sh joy</td><td class="n">${m2(Math.max(0,area(pl)-used))} m²</td></tr></tfoot>`:''}</table>`;
+ const sm=smeta();if(sm.rows.length)h+=`<h3>O'simliklar smetasi</h3><table><thead><tr><th>O'simlik</th><th class="n">Soni</th><th class="n">Jami</th></tr></thead><tbody>${sm.rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:var(--muted)">${esc(r.size)} · ${esc(money(r.price))}</small></td><td class="n">${r.n} ta</td><td class="n">${esc(money(r.n*r.price))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Hammasi</td><td></td><td class="n">${esc(money(sm.total))}</td></tr></tfoot></table>`;
  return h}
 function panel(open){const p=P(),s=S.sel,u=p.unit;let t='Hisob',h='';
  if(s&&s.t==='seg'&&p.shapes[s.s]){const sh=p.shapes[s.s],g=segInfo(sh,s.i);t=`${sh.name}: ${s.i+1}-tomon`;
@@ -493,7 +537,7 @@ function panel(open){const p=P(),s=S.sel,u=p.unit;let t='Hisob',h='';
  else if(s&&s.t==='pt'&&p.shapes[s.s]){t=`${p.shapes[s.s].name}: burchak`;h=`<p class="note">Burchakni barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">Burchakni o'chirish</button></div>`}
  else if(s&&s.t==='tree'&&p.trees[s.n]){const tr=p.trees[s.n],[ox,oy]=origin();t=tr.kind==='tree'?'Daraxt':'Buta';
   h=`${field('tName','Nomi',tr.name)}${field('tD',`Toj diametri, ${u}`,fmt(tr.d),1)}<div class="two">${field('tX',`Chap chegaradan, ${u}`,fmt(tr.x-ox),1)}${field('tY',`Yuqori chegaradan, ${u}`,fmt(tr.y-oy),1)}</div>
-  <p class="note">Barmoq bilan tortib surish ham mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
+  ${tr.pid&&catById(tr.pid)?`<p class="note">Katalogdan: <b>${esc(catById(tr.pid).name)}</b> · ${esc(catById(tr.pid).size||'')} · ${esc(money(catById(tr.pid).price))}</p>`:''}<p class="note">Barmoq bilan tortib surish ham mumkin.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
  else if(s&&s.t==='note'&&p.notes[s.n]){t='Izoh';h=`${field('nT','Matn',p.notes[s.n].t)}<p class="note">Barmoq bilan tortib suring.</p><div class="row"><button class="btn dang" data-a="del">O'chirish</button></div>`}
  else if(s&&s.t==='shape'&&p.shapes[s.s]){const sh=p.shapes[s.s],[ox,oy]=origin(),b=bbox(sh.pts);t=sh.name;
   if(sh.kind==='plot'){h=`${field('fName','Nomi',sh.name)}<div class="stats"><div class="st"><small>Maydon</small><b>${sotix(area(sh))} sotix</b></div><div class="st"><small>m²</small><b>${m2(area(sh))}</b></div><div class="st"><small>Panjara</small><b>${fmt(perim(sh),'m')} m</b></div></div>
@@ -544,19 +588,20 @@ const dlCap=(window.claude&&window.claude.use)?window.claude.use('downloads').ca
 async function saveFile(name,blob){const dl=await dlCap;
  if(dl){try{await dl.save({filename:name,data:blob});toast('Saqlandi')}catch(e){const c=e&&e.code;toast(c==='declined'?'Bekor qilindi':c==='host_unavailable'?'Bu ilovada saqlab bo\'lmaydi. Linkni brauzerda oching':'Saqlab bo\'lmadi. Rasmni bosib turib saqlang')}return}
  const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-$('#expBtn').onclick=()=>{if(S.drawing){if(S.drawing.pts.length>=3)finish();else{toast('Chegara hali tugamagan: kamida 3 ta tomon yozing va «Yopish»ni bosing');return}}
+$('#expBtn').onclick=async()=>{if(S.drawing){if(S.drawing.pts.length>=3)finish();else{toast('Chegara hali tugamagan: kamida 3 ta tomon yozing va «Yopish»ni bosing');return}}
  const p=P(),b=bounds();if(!b||(!p.shapes.length&&!p.trees.length)){toast('Chizma bo\'sh. Avval uchastka chizing');return}
  const Wt=720,pad=70,bw=Math.max(b[2]-b[0],1000),bh=Math.max(b[3]-b[1],1000),pl=plot();
  const by={};p.shapes.forEach(sh=>{if(sh.kind!=='plot')by[sh.kind]=(by[sh.kind]||0)+area(sh)});const nt=p.trees.filter(t=>t.kind==='tree').length,ns=p.trees.length-nt;
  const items=ORDER.filter(k2=>by[k2]).map(k2=>`${K[k2].t}: ${m2(by[k2])} m²`).concat(nt?[`Daraxtlar: ${nt} ta`]:[],ns?[`Butalar: ${ns} ta`]:[]);
+ for(const t of p.trees){const cp=t.pid&&catById(t.pid);if(cp&&cp.img_top&&!IMGC[cp.img_top]){try{const bl=await(await fetch('/_blob/'+encodeURIComponent(cp.img_top))).blob();IMGC[cp.img_top]=await new Promise(rs=>{const fr=new FileReader();fr.onload=()=>rs(fr.result);fr.readAsDataURL(bl)})}catch(e){}}}
  const lines=[];if(p.addr)lines.push(p.addr);if(pl){lines.push(`Uchastka: ${sotix(area(pl))} sotix (${m2(area(pl))} m²)`);lines.push(`Panjara uzunligi: ${fmt(perim(pl),'m')} m`)}
- for(let i=0;i<items.length;i+=2)lines.push(items.slice(i,i+2).join('   ·   '));lines.push(`O'lchamlar: ${p.unit} · Sana: ${p.date}`);
+ for(let i=0;i<items.length;i+=2)lines.push(items.slice(i,i+2).join('   ·   '));const sm=smeta();sm.rows.slice(0,8).forEach(r=>lines.push(`${r.name}: ${r.n} ta × ${money(r.price)} = ${money(r.n*r.price)}`));if(sm.rows.length)lines.push(`O'simliklar jami: ${money(sm.total)}`);lines.push(`O'lchamlar: ${p.unit} · Sana: ${p.date}`);
  const tbH=70+lines.length*26;
  let k=(Wt-2*pad)/bw;const Hc=Math.min(bh*k,1000);k=Math.min(k,1000/bh);
  const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k},y0=H-tbH;
  const tb=`<line class="tl" x1="30" y1="${y0}" x2="${Wt-30}" y2="${y0}"/><text class="tt" x="30" y="${y0+40}">${esc(p.name)}</text>`+lines.map((l,i)=>`<text class="ts" x="30" y="${y0+70+i*26}">${esc(l)}</text>`).join('');
  const prevSel=S.sel,prevD=S.drawing;S.sel=null;S.drawing=null;
- const str=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wt}" height="${H}" viewBox="0 0 ${Wt} ${H}"><style>${EXPCSS}</style><rect width="${Wt}" height="${H}" fill="#fff"/>${scene(v,Wt,H-tbH,{grid:false,ui:false})}${tb}</svg>`;
+ const str=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wt}" height="${H}" viewBox="0 0 ${Wt} ${H}"><style>${EXPCSS}</style><rect width="${Wt}" height="${H}" fill="#fff"/>${scene(v,Wt,H-tbH,{grid:false,ui:false,img:id=>IMGC[id]||null})}${tb}</svg>`;
  S.sel=prevSel;S.drawing=prevD;
  const img=new Image();img.onload=()=>{const z=3,c=document.createElement('canvas');c.width=Wt*z;c.height=H*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
   expUrl=c.toDataURL('image/png');expW=c.width;expH=c.height;$('#expImg').src=expUrl;expName=(p.name.replace(/[^\wЀ-ӿ-]+/g,'_')||'chizma');
