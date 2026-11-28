@@ -92,13 +92,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc b{font-size:14px;font-weight:600;white-space:nowrap}.pc small{color:var(--muted);font-size:13px;white-space:nowrap}
 .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;font-weight:600}
 .chk input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--acc)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px}
+.chip2{flex:none;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.chip2.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.ph{position:fixed;inset:0;z-index:15;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.phTop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.phTop b{font-size:17px;white-space:nowrap}.phTop span{flex:1;font-size:13px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.phStage{position:relative;background:#18201b;overflow:hidden}
+#phSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.phEmpty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;color:#e8efe9;font-size:16px}
+.phEmpty p{margin:0;max-width:30ch}
+.phBot{background:var(--panel);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.pc img.side{border-radius:8px;background:#fff}
+#phSelCtl{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+#phSize{width:130px;min-height:0;padding:0;border:0;accent-color:var(--acc)}
 #side{grid-area:side;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #sheetHead{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px;min-height:44px;text-align:left;gap:8px}
 .chev{transition:transform .2s;color:var(--muted);flex:none}
 #side.open .chev{transform:rotate(180deg)}
 #sheet{display:none;max-height:42svh;overflow:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
 #side.open #sheet{display:block}
-#tools{grid-area:tools;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg)}
+#tools{grid-area:tools;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:var(--bg)}
 .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;background:none;border:0;border-radius:12px;font-size:13px;color:var(--muted);min-height:52px}
 .tb:disabled{opacity:.35}
 .tb.add{background:var(--acc);color:var(--accInk);font-weight:700}
@@ -170,6 +184,7 @@ tfoot td{font-weight:700;border-bottom:0}
  </div>
  <div id="plc" hidden>
   <div class="plh" id="plInfo"></div>
+  <div class="chips" id="plCats"></div>
   <div class="pll" id="plList"></div>
   <div class="wact" style="margin-top:4px"><label class="chk"><input type="checkbox" id="plMax">Katta o'lcham</label><button class="btn dang" id="plDel" hidden>O'chirish</button><button class="btn" id="plUndo">↶</button><button class="btn pri" id="plDone">Tayyor</button></div>
  </div>
@@ -180,6 +195,7 @@ tfoot td{font-weight:700;border-bottom:0}
  <nav id="tools">
   <button class="tb add" id="addBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>Qo'shish</button>
   <button class="tb add2" id="plantBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="7"/><path d="M12 10v11"/></svg>Daraxtlar</button>
+  <button class="tb" id="photoBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Rasm</button>
   <button class="tb" id="undoBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Orqaga</button>
   <button class="tb" id="sumBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Hisob</button>
   <button class="tb" id="fitBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Butun</button>
@@ -192,6 +208,16 @@ tfoot td{font-weight:700;border-bottom:0}
  <div class="row"><button class="btn pri" id="pngBtn">Rasm saqlash (PNG)</button><button class="btn pri" id="pdfBtn">PDF saqlash</button><button class="btn" id="shareBtn" hidden>Ulashish (Telegram)</button></div>
  <p class="note">Saqlashni bosganda telefon «Saqlash / Ulashish» oynasini ochadi: u yerdan Telegramga ham yuborsa bo'ladi.</p>
 </div></div>
+<div class="ph" id="ph" hidden>
+ <div class="phTop"><b>Rasm ustida</b><span id="phInfo"></span><button class="btn" id="phClose">Yopish</button></div>
+ <div class="phStage"><svg id="phSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="phEmpty" id="phEmpty"><p>Hovlini rasmga oling yoki galereyadan tanlang. Keyin katalogdan daraxt tanlab rasmga bosing.</p><label class="btn pri">Rasm olish / tanlash<input type="file" accept="image/*" id="phFile" hidden></label></div></div>
+ <div class="phBot">
+  <div class="chips" id="phCats"></div>
+  <div class="pll" id="phList"></div>
+  <div class="wact" style="margin-top:4px"><span id="phSelCtl" hidden><input type="range" id="phSize" min="3" max="120" value="35" aria-label="Kattaligi"><button class="btn" id="phFlip" title="Ko'zgu">⇋</button><button class="btn dang" id="phDel">O'chirish</button></span><label class="btn">Boshqa rasm<input type="file" accept="image/*" id="phFile2" hidden></label><button class="btn pri" id="phSave">Saqlash</button></div>
+ </div>
+</div>
 <div id="toast" hidden></div>
 <script>
 (()=>{
@@ -213,7 +239,7 @@ const SW={lawn:'var(--lawn)',bed:'var(--bed)',path:'var(--path)',paving:'var(--p
 let store={list:[],cur:null};
 function load(){try{const j=JSON.parse(localStorage.getItem(LS));if(j&&Array.isArray(j.list)&&j.list.length)store=j}catch(e){}
  if(!store.list.length){const s=blank();store={list:[s],cur:s.id}}}
-function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){try{toast('Xotira to\u2018ldi: eski rasmli loyihalarni o\u2018chiring')}catch(_){}}}
 const P=()=>store.list.find(p=>p.id===store.cur)||store.list[0];
 let undoS=[];
 function snap(){undoS.push(JSON.stringify(P()));if(undoS.length>80)undoS.shift()}
@@ -452,11 +478,18 @@ $('#wBack').onclick=()=>{const ps=S.drawing.pts;if(ps.length>1)ps.pop();wizUpdat
 $('#wClose').onclick=finish;
 $('#wCancel').onclick=()=>{S.drawing=null;wizUpdate();fit()};
 
+/* ---------- categories ---------- */
+const CATS=[['all','Hammasi'],['conifer','Igna bargli'],['decid','Barg to\u2018kuvchi'],['shrub','Butalar']];
+function catOf(p){if(!p)return'decid';if(p.cat)return p.cat;const t=[p.name,p.latin,p.sub,(p.tags||[]).join(' ')].join(' ').toLowerCase();
+ if(/archa|kedr|tuya|туя|ель|сосна|qarag|pixta|sosna|kiparis|juniper|thuja|pinus|picea|abies|cedrus|taxus|chamaecyparis|cupress|larix|tilog|igna/.test(t))return'conifer';
+ if(/buta|atirgul|rosa\b|buxus|spir|gortenz|hortenz|hydrangea|lavand|barbaris|berberis|kizilnik|cotoneaster|forsit|forsyth|siren|syringa|viburnum|kalina|jasmin|chubushnik|philadelph|weigel|deyts|deutzia|euonymus|potentilla|lonicera/.test(t))return'shrub';return'decid'}
+const chipsHTML=cur=>CATS.map(([k,t])=>`<button class="chip2${k===cur?' on':''}" data-cat="${k}">${t}</button>`).join('');
+
 /* ---------- place trees mode ---------- */
-const PL={on:false,pick:null};
-function plItems(){const mx=!!P().big;return CAT.map(p=>{const d=(mx?(+p.crown_max||+p.crown):(+p.crown||+p.crown_max))||100;return{key:p.id,pid:p.id,name:p.name,kind:'tree',d:d*10,img:p.img_top,price:+p.price||0}})
- .concat([{key:'g-tree',name:'Daraxt',kind:'tree',d:4000},{key:'g-shrub',name:'Buta',kind:'shrub',d:1000}])}
-function plRender(){$('#plMax').checked=!!P().big;const it=plItems();if(!it.some(i=>i.key===PL.pick))PL.pick=it[0].key;
+const PL={on:false,pick:null,cat:'all'};
+function plItems(){const mx=!!P().big,c=PL.cat;return CAT.filter(p=>c==='all'||catOf(p)===c).map(p=>{const d=(mx?(+p.crown_max||+p.crown):(+p.crown||+p.crown_max))||100;return{key:p.id,pid:p.id,name:p.name,kind:catOf(p)==='shrub'?'shrub':'tree',d:d*10,img:p.img_top,price:+p.price||0}})
+ .concat(c==='all'||c==='decid'||c==='conifer'?[{key:'g-tree',name:'Daraxt',kind:'tree',d:4000}]:[],c==='all'||c==='shrub'?[{key:'g-shrub',name:'Buta',kind:'shrub',d:1000}]:[])}
+function plRender(){$('#plMax').checked=!!P().big;$('#plCats').innerHTML=chipsHTML(PL.cat);const it=plItems();if(!it.some(i=>i.key===PL.pick))PL.pick=it[0].key;
  $('#plList').innerHTML=it.map(i=>`<button class="pc${i.key===PL.pick?' on':''}" data-pk="${esc(i.key)}">${i.img?`<img src="/_blob/${encodeURIComponent(i.img)}" alt="">`:`<i class="${i.kind==='shrub'?'sh':''}"></i>`}<b>${esc(i.name)}</b><small>⌀ ${fmt(i.d)} ${P().unit}${i.price?' · '+esc(money(i.price)):''}</small></button>`).join('');plInfo()}
 function plInfo(){const sm=smeta(),n=P().trees.length,s=S.sel&&S.sel.t==='tree'?P().trees[S.sel.n]:null;
  $('#plInfo').textContent=s?`Tanlangan: ${s.name}. Barmoq bilan suring`:`Tanlang va chizmaga bosing · ${n} ta joylangan${sm.total?' · '+money(sm.total):''}`;$('#plDel').hidden=!s}
@@ -466,9 +499,52 @@ function plPlace(q){const p=P();for(let i=p.trees.length-1;i>=0;i--){const c=T([
  const it=plItems().find(i=>i.key===PL.pick);if(!it)return;const w=toW(q[0],q[1]),rd=v=>Math.round(v/100)*100;
  snap();const rec={kind:it.kind,name:it.name,d:it.d,x:rd(w[0]),y:rd(w[1])};if(it.pid)rec.pid=it.pid;p.trees.push(rec);save();render();plInfo()}
 $('#plList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;PL.pick=b.dataset.pk;S.sel=null;render();plRender()};
+$('#plCats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){PL.cat=b.dataset.cat;plRender()}};
 $('#plMax').onchange=e=>{P().big=e.target.checked;save();render();plRender()};$('#plUndo').onclick=()=>{undo();plRender()};$('#plDone').onclick=()=>plOpen(false);
 $('#plDel').onclick=()=>{if(S.sel&&S.sel.t==='tree'){delSel();plInfo()}};
 $('#plantBtn').onclick=()=>plOpen(true);
+
+/* ---------- photo montage ---------- */
+const PH={cat:'all',pick:null,sel:-1,asp:{}};let PG=null;
+const phP=()=>{const p=P();if(!p.mont)p.mont=[];return p};
+const phItems=()=>CAT.filter(p=>p.img_side&&(PH.cat==='all'||catOf(p)===PH.cat));
+function phAsp(id){if(PH.asp[id])return PH.asp[id];PH.asp[id]=1;const im=new Image();im.onload=()=>{PH.asp[id]=(im.naturalWidth/im.naturalHeight)||1;phDraw()};im.src='/_blob/'+encodeURIComponent(id);return 1}
+function phOpen(o){$('#ph').hidden=!o;if(o){PH.sel=-1;phBar();phDraw()}}
+function phBar(){const p=phP();$('#phCats').innerHTML=chipsHTML(PH.cat);const it=phItems();if(!it.some(x=>x.id===PH.pick))PH.pick=it[0]?it[0].id:null;
+ $('#phList').innerHTML=it.length?it.map(x=>`<button class="pc${x.id===PH.pick?' on':''}" data-ph="${esc(x.id)}"><img class="side" src="/_blob/${encodeURIComponent(x.img_side)}" alt=""><b>${esc(x.name)}</b><small>${esc(x.size||'')}${x.price?' · '+esc(money(x.price)):''}</small></button>`).join('')
+  :`<p class="note">${CAT.length?'Bu bo\u2018limda yon tomondan PNG rasmli o\u2018simlik yo\u2018q':'Katalogda yon tomondan PNG rasmli o\u2018simlik yo\u2018q'}</p>`;
+ const m=p.mont[PH.sel];$('#phSelCtl').hidden=!m;if(m)$('#phSize').value=Math.round(m.h*100);
+ $('#phInfo').textContent=!p.photo?'Avval rasm oling':m?'Tanlangan: barmoq bilan suring, kattaligini o\u2018zgartiring':'O\u2018simlikni tanlang va rasmga bosing'}
+function phDraw(){const p=phP(),E=$('#phSvg');$('#phEmpty').hidden=!!p.photo;if(!p.photo){E.innerHTML='';return}
+ const W=p.photo.w,H=p.photo.h;E.setAttribute('viewBox',`0 0 ${W} ${H}`);let h=`<image href="${p.photo.src}" width="${W}" height="${H}"/>`;
+ p.mont.forEach((m,i)=>{const cp=catById(m.pid);if(!cp||!cp.img_side)return;const a=phAsp(cp.img_side),hh=m.h*H,ww=hh*a,x=m.x*W-ww/2,y=m.y*H-hh;
+  h+=`<g data-i="${i}"><image href="/_blob/${encodeURIComponent(cp.img_side)}" x="${f1(x)}" y="${f1(y)}" width="${f1(ww)}" height="${f1(hh)}"${m.flip?` transform="translate(${f1(2*m.x*W)} 0) scale(-1 1)"`:''}/>`
+   +(i===PH.sel?`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(ww)}" height="${f1(hh)}" fill="rgba(255,255,255,.01)" stroke="#fff" stroke-width="${f1(W/300)}" stroke-dasharray="${f1(W/80)} ${f1(W/120)}"/>`:'')+'</g>'});
+ E.innerHTML=h}
+function phLoad(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  const p=phP();p.photo={src:c.toDataURL('image/jpeg',.82),w,h};URL.revokeObjectURL(url);save();phBar();phDraw()};
+ im.onerror=()=>toast('Rasmni ochib bo\u2018lmadi');im.src=url}
+const phPt=e=>{const E=$('#phSvg'),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(E.getScreenCTM().inverse()),p=phP();return[q.x/p.photo.w,q.y/p.photo.h]};
+$('#phSvg').addEventListener('pointerdown',e=>{const p=phP();if(!p.photo)return;const q=phPt(e),g=e.target.closest('g[data-i]');try{$('#phSvg').setPointerCapture(e.pointerId)}catch(_){}
+ if(g){PH.sel=+g.dataset.i;const m=p.mont[PH.sel];PG={m,dx:m.x-q[0],dy:m.y-q[1]};phBar();phDraw();return}PG={place:q,s:[e.clientX,e.clientY]}});
+$('#phSvg').addEventListener('pointermove',e=>{if(!PG||!PG.m)return;const q=phPt(e);PG.m.x=q[0]+PG.dx;PG.m.y=q[1]+PG.dy;phDraw()});
+$('#phSvg').addEventListener('pointerup',e=>{const p=phP();if(PG&&PG.place&&Math.hypot(e.clientX-PG.s[0],e.clientY-PG.s[1])<10){
+  if(!PH.pick)toast('Pastdan o\u2018simlik tanlang');else{const cp=catById(PH.pick);p.mont.push({pid:PH.pick,x:PG.place[0],y:PG.place[1],h:catOf(cp)==='shrub'?.16:.38});PH.sel=p.mont.length-1}}
+ if(PG)save();PG=null;phBar();phDraw()});
+$('#phSvg').addEventListener('pointercancel',()=>{PG=null});
+$('#phList').onclick=e=>{const b=e.target.closest('[data-ph]');if(b){PH.pick=b.dataset.ph;PH.sel=-1;phBar();phDraw()}};
+$('#phCats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){PH.cat=b.dataset.cat;phBar()}};
+$('#phSize').oninput=e=>{const m=phP().mont[PH.sel];if(m){m.h=e.target.value/100;phDraw()}};$('#phSize').onchange=()=>save();
+$('#phFlip').onclick=()=>{const m=phP().mont[PH.sel];if(m){m.flip=!m.flip;save();phDraw()}};
+$('#phDel').onclick=()=>{const p=phP();if(PH.sel>=0){p.mont.splice(PH.sel,1);PH.sel=-1;save();phBar();phDraw()}};
+$('#phFile').onchange=e=>phLoad(e.target.files[0]);$('#phFile2').onchange=e=>phLoad(e.target.files[0]);
+$('#phClose').onclick=()=>phOpen(false);$('#photoBtn').onclick=()=>phOpen(true);
+$('#phSave').onclick=async()=>{const p=phP();if(!p.photo){toast('Avval rasm oling');return}PH.sel=-1;phBar();phDraw();
+ const c=document.createElement('canvas');c.width=p.photo.w;c.height=p.photo.h;const x=c.getContext('2d'),load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=s});
+ try{x.drawImage(await load(p.photo.src),0,0);for(const m of p.mont){const cp=catById(m.pid);if(!cp||!cp.img_side)continue;const im=await load('/_blob/'+encodeURIComponent(cp.img_side)),hh=m.h*c.height,ww=hh*im.naturalWidth/im.naturalHeight,cx=m.x*c.width,y=m.y*c.height-hh;
+  x.save();if(m.flip){x.translate(cx,0);x.scale(-1,1);x.translate(-cx,0)}x.drawImage(im,cx-ww/2,y,ww,hh);x.restore()}
+  const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));saveFile((p.name||'loyiha').replace(/[^\w\u0400-\u04FF-]+/g,'_')+'-rasm.jpg',bl)}catch(e){toast('Saqlab bo\u2018lmadi')}};
 
 /* ---------- edits ---------- */
 function applyLen(si,i,nl){const sh=P().shapes[si],ps=sh.pts,n=ps.length;snap();sh.rect=false;
