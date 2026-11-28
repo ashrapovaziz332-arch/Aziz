@@ -12,6 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 /* VOICE work: a site tool for landscape designers, plain as a tape measure
    IDEA a garden survey sheet: dashed fence line, stippled lawn, scalloped tree crowns, red dimension strings
@@ -171,8 +172,8 @@ tfoot td{font-weight:700;border-bottom:0}
 <div class="ov" id="exp" hidden><div class="box wide">
  <div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><h3>Chizma tayyor</h3><button class="btn" id="expClose">Yopish</button></div>
  <img id="expImg" alt="Tayyor chizma">
- <div class="row"><a class="btn pri" id="dlLink" download="chizma.png" href="#">Rasm (PNG) yuklab olish</a><button class="btn" id="shareBtn">Ulashish (Telegram)</button><button class="btn" id="printBtn">PDF / Chop etish</button></div>
- <p class="note">Yuklab bo'lmasa, rasmni bosib turing va «Saqlash»ni tanlang.</p>
+ <div class="row"><button class="btn pri" id="pngBtn">Rasm saqlash (PNG)</button><button class="btn pri" id="pdfBtn">PDF saqlash</button><button class="btn" id="shareBtn" hidden>Ulashish (Telegram)</button></div>
+ <p class="note">Saqlashni bosganda telefon «Saqlash / Ulashish» oynasini ochadi: u yerdan Telegramga ham yuborsa bo'ladi.</p>
 </div></div>
 <div id="toast" hidden></div>
 <script>
@@ -278,14 +279,18 @@ function svgCss(c){return `.g{stroke:${c.grid};stroke-width:1}
 .endp{fill:${c.acc};stroke:${c.bg};stroke-width:2}
 .sbl{fill:none;stroke:${c.ink};stroke-width:2}
 .sbt{fill:${c.ink};font:500 13px ${c.ui};dominant-baseline:central}
-.tt{fill:#111;font:700 26px Arial,sans-serif}
-.ts{fill:#444;font:16px Arial,sans-serif}
+.tt{fill:#111;font:700 28px Arial,sans-serif}
+.ts{fill:#333;font:18px Arial,sans-serif}
 .tl{stroke:#111;stroke-width:1.5}`}
 const VARS={grid:'var(--grid)',gridM:'var(--gridM)',kPlot:'var(--kPlot)',ink:'var(--ink)',bg:'var(--bg)',acc:'var(--acc)',muted:'var(--muted)',dim:'var(--dim)',num:'var(--num)',ui:'var(--ui)',
  lawn:'var(--lawn)',lawnDot:'var(--lawnDot)',bed:'var(--bed)',bedDot:'var(--bedDot)',path:'var(--path)',pave:'var(--pave)',paveLn:'var(--paveLn)',pond:'var(--pond)',house:'var(--house)',tree:'var(--tree)',treeLn:'var(--treeLn)',shrub:'var(--shrub)'};
 const st=document.createElement('style');st.textContent=svgCss(VARS).replace(/(^|[}\n,])\./g,'$1#cv .');document.head.appendChild(st);
 const EXPCSS=svgCss({grid:'#eee',gridM:'#ddd',kPlot:'#fbfdf8',ink:'#111',bg:'#fff',acc:'#2f7d32',muted:'#555',dim:'#c4321a',num:'"Arial Narrow",Arial,sans-serif',ui:'Arial,sans-serif',
- lawn:'#d9efc2',lawnDot:'#8cc265',bed:'#f4dccb',bedDot:'#d9567a',path:'#efe6d3',pave:'#dfe0da',paveLn:'#b9bbb2',pond:'#c4e3f7',house:'#d6dade',tree:'#a6d684',treeLn:'#4e8f35',shrub:'#77b95f'});
+ lawn:'#d9efc2',lawnDot:'#8cc265',bed:'#f4dccb',bedDot:'#d9567a',path:'#efe6d3',pave:'#dfe0da',paveLn:'#b9bbb2',pond:'#c4e3f7',house:'#d6dade',tree:'#a6d684',treeLn:'#4e8f35',shrub:'#77b95f'})
+ .replace('.dt{fill:#c4321a;font:600 15px','.dt{fill:#c4321a;font:700 26px').replace('stroke-width:6px;stroke-linejoin:round','stroke-width:8px;stroke-linejoin:round')
+ .replace('.dl{stroke:#c4321a;stroke-width:1}','.dl{stroke:#c4321a;stroke-width:1.5}').replace('.dk{stroke:#c4321a;stroke-width:1.7}','.dk{stroke:#c4321a;stroke-width:2.5}')
+ .replace('font:700 15px Arial,sans-serif;paint','font:700 22px Arial,sans-serif;paint').replace(/font:600 14px/g,'font:700 20px').replace('font:500 13px Arial,sans-serif;text-anchor:middle','font:600 18px Arial,sans-serif;text-anchor:middle')
+ .replace('font:italic 500 14px','font:italic 600 19px').replace('stroke-width:2.5;stroke-dasharray:12 4 2 4','stroke-width:3.5;stroke-dasharray:14 5 3 5');
 const DEFS=`<defs><pattern id="pLawn" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" class="lawnBg"/><circle cx="3" cy="3" r="1.1" class="lawnDot"/><circle cx="9" cy="9" r="1.1" class="lawnDot"/></pattern>
 <pattern id="pBed" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" class="bedBg"/><circle cx="4" cy="4" r="2" class="bedDot"/><circle cx="11" cy="10" r="1.6" class="bedDot"/></pattern>
 <pattern id="pPave" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" class="paveBg"/><path d="M0 0H14M0 0V14M7 7H14" class="paveLn"/></pattern>
@@ -316,8 +321,8 @@ function scene(v,W,H,o){
   if(sh.kind==='plot'||sh.kind==='house'||i===ss)segs(sh).forEach((_,j)=>{const gi=segInfo(sh,j);if(!gi)return;const A=X(gi.a),B=X(gi.b);dm+=dim(A,B,gi.dd,gi.n,fmt(gi.L));
    if(sel&&sel.t==='seg'&&sel.s===i&&sel.i===j)ui+=ln(A,B,'wsel')});
   const b=bbox(sp);
-  if(sh.kind==='plot'){lb+=`<text class="pn" x="${f1(b[0]+10)}" y="${f1(b[1]+22)}">${esc(sh.name)} · ${sotix(area(sh))} sotix</text>`}
-  else if(b[2]-b[0]>46&&b[3]-b[1]>24){const c=X(centroid(sh.pts));lb+=`<text class="rn" x="${f1(c[0])}" y="${f1(c[1]+(b[3]-b[1]>46?-3:5))}">${esc(sh.name)}</text>`;if(b[3]-b[1]>46)lb+=`<text class="ra" x="${f1(c[0])}" y="${f1(c[1]+15)}">${m2(area(sh))} m²</text>`}
+  if(sh.kind==='plot'){if(o.ui)lb+=`<text class="pn" x="${f1(b[0]+10)}" y="${f1(b[1]+22)}">${esc(sh.name)} · ${sotix(area(sh))} sotix</text>`}
+  else if(b[2]-b[0]>46&&b[3]-b[1]>24){const c=X(centroid(sh.pts));lb+=`<text class="rn" x="${f1(c[0])}" y="${f1(c[1]+(b[3]-b[1]>46?-3:5))}">${esc(sh.name)}</text>`;if(b[3]-b[1]>46)lb+=`<text class="ra" x="${f1(c[0])}" y="${f1(c[1]+(o.ui?15:21))}">${m2(area(sh))} m²</text>`}
   if(i===ss&&sh.kind!=='plot'&&plot()){const wb=bbox(sh.pts);ui+=tie(X([ox,wb[1]]),X([wb[0],wb[1]]),fmt(wb[0]-ox))+tie(X([wb[0],oy]),X([wb[0],wb[1]]),fmt(wb[1]-oy))}
   if(i===ss&&(!sh.rect||sh.kind==='plot'))sp.forEach((q,j)=>ui+=`<circle class="hd${sel.t==='pt'&&sel.i===j?' sel':''}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${sel.t==='pt'&&sel.i===j?8:6}"/>`);
  });
@@ -534,28 +539,37 @@ $('#projBtn').onclick=projects;
 function head(){const p=P();$('#projName').textContent=p.name;$('#projMeta').textContent=[p.addr,p.date].filter(Boolean).join(' · ')||'Bosib nom bering yoki yangi obyekt oching'}
 
 /* ---------- export ---------- */
-let expBlob=null;
+let expBlob=null,expUrl='',expName='chizma',expW=1,expH=1;
+const dlCap=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function saveFile(name,blob){const dl=await dlCap;
+ if(dl){try{await dl.save({filename:name,data:blob});toast('Saqlandi')}catch(e){const c=e&&e.code;toast(c==='declined'?'Bekor qilindi':c==='host_unavailable'?'Bu ilovada saqlab bo\'lmaydi. Linkni brauzerda oching':'Saqlab bo\'lmadi. Rasmni bosib turib saqlang')}return}
+ const u=URL.createObjectURL(blob),el=document.createElement('a');el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 $('#expBtn').onclick=()=>{if(S.drawing){if(S.drawing.pts.length>=3)finish();else{toast('Chegara hali tugamagan: kamida 3 ta tomon yozing va «Yopish»ni bosing');return}}
  const p=P(),b=bounds();if(!b||(!p.shapes.length&&!p.trees.length)){toast('Chizma bo\'sh. Avval uchastka chizing');return}
- const Wt=1200,pad=90,tbH=130,bw=Math.max(b[2]-b[0],1000),bh=Math.max(b[3]-b[1],1000);
- let k=(Wt-2*pad)/bw;const Hc=Math.min(bh*k,1500);k=Math.min(k,1500/bh);
- const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k},y0=H-tbH,pl=plot();
+ const Wt=720,pad=70,bw=Math.max(b[2]-b[0],1000),bh=Math.max(b[3]-b[1],1000),pl=plot();
  const by={};p.shapes.forEach(sh=>{if(sh.kind!=='plot')by[sh.kind]=(by[sh.kind]||0)+area(sh)});const nt=p.trees.filter(t=>t.kind==='tree').length,ns=p.trees.length-nt;
- const line2=ORDER.filter(k2=>by[k2]).map(k2=>`${K[k2].t} ${m2(by[k2])} m²`).concat(nt?[`Daraxtlar ${nt} ta`]:[],ns?[`Butalar ${ns} ta`]:[]).join(' · ');
- const tb=`<line class="tl" x1="40" y1="${y0}" x2="${Wt-40}" y2="${y0}"/><text class="tt" x="40" y="${y0+40}">${esc(p.name)}</text><text class="ts" x="${Wt-40}" y="${y0+40}" text-anchor="end">Sana: ${esc(p.date)}</text>
- <text class="ts" x="40" y="${y0+68}">${esc(p.addr)}${p.addr&&pl?' · ':''}${pl?`Uchastka: ${sotix(area(pl))} sotix (${m2(area(pl))} m²) · Panjara: ${fmt(perim(pl),'m')} m`:''}</text>
- <text class="ts" x="40" y="${y0+94}">${esc(line2)}</text><text class="ts" x="40" y="${y0+118}">O'lchamlar: ${p.unit}</text>`;
+ const items=ORDER.filter(k2=>by[k2]).map(k2=>`${K[k2].t}: ${m2(by[k2])} m²`).concat(nt?[`Daraxtlar: ${nt} ta`]:[],ns?[`Butalar: ${ns} ta`]:[]);
+ const lines=[];if(p.addr)lines.push(p.addr);if(pl){lines.push(`Uchastka: ${sotix(area(pl))} sotix (${m2(area(pl))} m²)`);lines.push(`Panjara uzunligi: ${fmt(perim(pl),'m')} m`)}
+ for(let i=0;i<items.length;i+=2)lines.push(items.slice(i,i+2).join('   ·   '));lines.push(`O'lchamlar: ${p.unit} · Sana: ${p.date}`);
+ const tbH=70+lines.length*26;
+ let k=(Wt-2*pad)/bw;const Hc=Math.min(bh*k,1000);k=Math.min(k,1000/bh);
+ const H=Math.round(Hc+2*pad+tbH),v={k,x:Wt/2-(b[0]+b[2])/2*k,y:pad+Hc/2-(b[1]+b[3])/2*k},y0=H-tbH;
+ const tb=`<line class="tl" x1="30" y1="${y0}" x2="${Wt-30}" y2="${y0}"/><text class="tt" x="30" y="${y0+40}">${esc(p.name)}</text>`+lines.map((l,i)=>`<text class="ts" x="30" y="${y0+70+i*26}">${esc(l)}</text>`).join('');
  const prevSel=S.sel,prevD=S.drawing;S.sel=null;S.drawing=null;
  const str=`<svg xmlns="http://www.w3.org/2000/svg" width="${Wt}" height="${H}" viewBox="0 0 ${Wt} ${H}"><style>${EXPCSS}</style><rect width="${Wt}" height="${H}" fill="#fff"/>${scene(v,Wt,H-tbH,{grid:false,ui:false})}${tb}</svg>`;
  S.sel=prevSel;S.drawing=prevD;
- const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=Wt*2;c.height=H*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
-  const url=c.toDataURL('image/png');$('#expImg').src=url;const fn=(p.name.replace(/[^\wЀ-ӿ-]+/g,'_')||'chizma')+'.png';$('#dlLink').href=url;$('#dlLink').download=fn;
-  expBlob=null;c.toBlob(bl=>{if(bl)expBlob=new File([bl],fn,{type:'image/png'})},'image/png');$('#exp').hidden=false};
+ const img=new Image();img.onload=()=>{const z=3,c=document.createElement('canvas');c.width=Wt*z;c.height=H*z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  expUrl=c.toDataURL('image/png');expW=c.width;expH=c.height;$('#expImg').src=expUrl;expName=(p.name.replace(/[^\wЀ-ӿ-]+/g,'_')||'chizma');
+  expBlob=null;c.toBlob(bl=>{expBlob=bl},'image/png');
+  $('#shareBtn').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}));$('#exp').hidden=false};
  img.onerror=()=>toast('Eksportda xato');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str)};
 $('#expClose').onclick=()=>$('#exp').hidden=true;
 $('#exp').addEventListener('click',e=>{if(e.target.id==='exp')$('#exp').hidden=true});
-$('#shareBtn').onclick=async()=>{try{if(expBlob&&navigator.canShare&&navigator.canShare({files:[expBlob]})){await navigator.share({files:[expBlob],title:P().name});return}}catch(e){if(e&&e.name==='AbortError')return}toast('Ulashish bu brauzerda ishlamaydi. Rasmni yuklab oling')};
-$('#printBtn').onclick=()=>{try{window.print()}catch(e){toast('Chop etish ishlamadi')}};
+$('#pngBtn').onclick=()=>{if(!expBlob){toast('Biroz kuting…');return}saveFile(expName+'.png',expBlob)};
+$('#pdfBtn').onclick=()=>{const J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast('PDF uchun internet kerak');return}
+ const land=expW>expH,doc=new J({orientation:land?'l':'p',unit:'mm',format:'a4'}),PW=land?297:210,PH=land?210:297,m=10,r=Math.min((PW-2*m)/expW,(PH-2*m)/expH),w=expW*r,h=expH*r;
+ doc.addImage(expUrl,'PNG',(PW-w)/2,m,w,h);saveFile(expName+'.pdf',doc.output('blob'))};
+$('#shareBtn').onclick=async()=>{try{if(expBlob){await navigator.share({files:[new File([expBlob],expName+'.png',{type:'image/png'})],title:P().name});return}}catch(e){if(e&&e.name==='AbortError')return}toast('Ulashib bo\'lmadi. «Rasm saqlash»ni bosing')};
 
 /* ---------- controls ---------- */
 $('#undoBtn').onclick=undo;$('#fitBtn').onclick=fit;
