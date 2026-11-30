@@ -111,6 +111,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shBox label{display:grid;gap:2px;font-size:13px;color:var(--muted)}
 .shBox input[type=range]{min-height:32px;padding:0;border:0;accent-color:var(--acc);background:none}
 .shBox label.chk{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}
+.szrow{display:flex;align-items:center;gap:6px;flex:1 1 100%}.szrow span{font-size:13px;color:var(--muted);font-weight:600}.szrow .btn{min-width:44px;padding:0 10px;font-size:18px}#phSzA{font-size:14px}
+#phSz{flex:1;min-width:80px;min-height:32px;padding:0;border:0;background:none;accent-color:var(--acc)}
 .calBox{background:var(--panel);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 .calHead{display:flex;gap:8px;align-items:center}.calHead span{flex:1;font-size:14px;font-weight:600;line-height:1.3}
 .calPlan{position:relative;height:34svh;min-height:200px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
@@ -249,7 +251,7 @@ tfoot td{font-weight:700;border-bottom:0}
   <div class="shBox" id="shBox" hidden><label class="chk"><input type="checkbox" id="shOn">Soya ko'rsatilsin</label>
    <label>Yo'nalishi (chap ↔ o'ng)<input type="range" id="shDir" min="-100" max="100"></label><label>Uzunligi<input type="range" id="shLen" min="0" max="100"></label>
    <label>Qoraligi<input type="range" id="shOp" min="5" max="90"></label><label>Yumshoqligi<input type="range" id="shBl" min="0" max="100"></label></div>
-  <div class="wact" id="phSelCtl" hidden style="margin-top:8px"><button class="btn" id="phFwd">⬆ Oldinga</button><button class="btn" id="phBack">⬇ Orqaga</button><button class="btn" id="phFlip" title="Ko'zgu">⇋</button><button class="btn dang" id="phDel">O'chirish</button></div>
+  <div class="wact" id="phSelCtl" hidden style="margin-top:8px"><div class="szrow"><span>Kattaligi</span><button class="btn" id="phSzM" aria-label="Kichraytirish">−</button><input type="range" id="phSz" min="2" max="150" step="0.5" aria-label="Kattaligi"><button class="btn" id="phSzP" aria-label="Kattalashtirish">+</button><button class="btn" id="phSzA" title="Perspektiva bo'yicha qayta hisoblash">Avto</button></div><button class="btn" id="phFwd">⬆ Oldinga</button><button class="btn" id="phBack">⬇ Orqaga</button><button class="btn" id="phFlip" title="Ko'zgu">⇋</button><button class="btn dang" id="phDel">O'chirish</button></div>
   <div class="wact" style="margin-top:8px"><button class="btn" id="shBtn">Soya</button><button class="btn" id="calBtn">Chizmaga bog'lash</button><label class="btn">Boshqa rasm<input type="file" accept="image/*" id="phFile2" hidden></label><button class="btn" id="phSave">Saqlash</button><button class="btn pri" id="phAI">Real qilish (ChatGPT)</button></div>
  </div>
 </div>
@@ -568,11 +570,11 @@ function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[
  const h=b.map((v,i)=>v/A[i][i]);const cx=src.reduce((a,q)=>a+q[0],0)/4,cy=src.reduce((a,q)=>a+q[1],0)/4;h.push(Math.sign(h[6]*cx+h[7]*cy+1)||1);return h}
 function hp(h,[x,y]){const w=h[6]*x+h[7]*y+1;if(w*h[8]<=1e-9)return null;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]}
 const CAL={on:false,pts:[],v:null,W:0,H:0};
-function phAuto(){const p=phP();if(!p.cal||!p.cal.h||!p.photo)return[];const H=p.cal.h,W=p.photo.w,Hh=p.photo.h,out=[];
+function phAuto(){const p=phP();if(!p.cal||!p.cal.h||!p.photo)return[];const H=p.cal.h,W=p.photo.w,Hh=p.photo.h,out=[];let dirty=0;
  p.trees.forEach((t,i)=>{const cp=t.pid&&catById(t.pid);if(!cp||!cp.img_side)return;const X0=t.x/1000,Y0=t.y/1000,c=hp(H,[X0,Y0]);if(!c)return;const r=treeD(t)/2000;
   const q=[[X0-r,Y0],[X0+r,Y0],[X0,Y0-r],[X0,Y0+r]].map(z=>hp(H,z));if(q.some(z=>!z))return;const dd=(a,b)=>Math.hypot((a[0]-b[0])*W,(a[1]-b[1])*Hh);
-  const wpx=Math.max(dd(q[0],q[1]),dd(q[2],q[3]))*(t.phs||1),a=phAsp(cp.img_side);out.push({k:'a',i,img:cp.img_side,x:c[0],y:c[1],h:wpx/a/Hh,flip:t.flip})});
- return out.sort((a,b)=>a.y-b.y)}
+  const a=phAsp(cp.img_side);let hf=t.phh;if(!hf){hf=Math.max(dd(q[0],q[1]),dd(q[2],q[3]))/a/Hh;if(PH.ok[cp.img_side]){t.phh=hf;dirty=1}}out.push({k:'a',i,img:cp.img_side,x:c[0],y:c[1],h:hf,flip:t.flip})});
+ if(dirty)save();return out.sort((a,b)=>a.y-b.y)}
 function phAll(){const p=phP();return phAuto().concat(p.mont.map((m,i)=>{const cp=catById(m.pid);return cp&&cp.img_side?{k:'m',i,img:cp.img_side,x:m.x,y:m.y,h:m.h,flip:m.flip}:null}).filter(Boolean))}
 function calFit(){const E=$('#calSvg'),W=E.clientWidth,H=E.clientHeight,b=bounds();if(!W||!H||!b)return;const m=30,k=Math.min((W-2*m)/Math.max(b[2]-b[0],1000),(H-2*m)/Math.max(b[3]-b[1],1000));CAL.v={k,x:W/2-(b[0]+b[2])/2*k,y:H/2-(b[1]+b[3])/2*k};CAL.W=W;CAL.H=H}
 function calVerts(){const p=P(),v=[];p.shapes.forEach(sh=>sh.pts.forEach(q=>v.push(q)));p.trees.forEach(t=>v.push([t.x,t.y]));return v}
@@ -586,13 +588,17 @@ function calStart(){if(!plot()){toast('Avval chizmada uchastka chizing');return}
 function calEnd(){CAL.on=false;$('#phBot').hidden=false;$('#calBox').hidden=true;phBar();phDraw()}
 function calDone(){const p=phP(),w=CAL.pts.map(q=>[q.w[0]/1000,q.w[1]/1000]),ph=CAL.pts.map(q=>q.ph),h=homog(w,ph),hi=homog(ph,w);
  if(!h||!hi){toast('Nuqtalar bir chiziqda qoldi. Boshqa nuqtalarni tanlang');CAL.pts=[];calDraw();phDraw();return}
- p.cal={pairs:CAL.pts,h,hi};save();calEnd();toast(p.trees.some(t=>t.pid)?'Bog‘landi! Chizmadagi daraxtlar rasmga qo‘yildi':'Bog‘landi! Endi chizmaga qo‘ygan daraxtlaringiz rasmda chiqadi')}
+ p.cal={pairs:CAL.pts,h,hi};p.trees.forEach(t=>{delete t.phh;delete t.phs});save();calEnd();toast(p.trees.some(t=>t.pid)?'Bog‘landi! Chizmadagi daraxtlar rasmga qo‘yildi':'Bog‘landi! Endi chizmaga qo‘ygan daraxtlaringiz rasmda chiqadi')}
 $('#calSvg').addEventListener('pointerup',e=>{if(!CAL.on||!CAL.v)return;const n=CAL.pts.length;if(!n||CAL.pts[n-1].w){toast('Avval rasmda nuqtani bosing');return}
  const r=$('#calSvg').getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top,v=CAL.v;let w=[(sx-v.x)/v.k,(sy-v.y)/v.k],bd=24;
  calVerts().forEach(q=>{const d=Math.hypot(q[0]*v.k+v.x-sx,q[1]*v.k+v.y-sy);if(d<bd){bd=d;w=[q[0],q[1]]}});CAL.pts[n-1].w=w;
  if(CAL.pts.length===4)calDone();else{calDraw();phDraw()}});
 $('#calUndo').onclick=()=>{const n=CAL.pts.length;if(!n)return;if(CAL.pts[n-1].w)delete CAL.pts[n-1].w;else CAL.pts.pop();calDraw();phDraw()};
 $('#calX').onclick=calEnd;
+function szSet(f,abs){const p=phP(),at=PH.asel>=0?p.trees[PH.asel]:null,m=at||p.mont[PH.sel];if(!m)return;const k=at?'phh':'h';let v=abs!=null?abs:(m[k]||.3)*f;m[k]=Math.max(.02,Math.min(1.5,v));phDraw();$('#phSz').value=Math.round(m[k]*200)/2}
+$('#phSz').oninput=e=>szSet(0,e.target.value/100);$('#phSz').onchange=()=>save();
+$('#phSzM').onclick=()=>{szSet(1/1.08);save()};$('#phSzP').onclick=()=>{szSet(1.08);save()};
+$('#phSzA').onclick=()=>{const p=phP(),t=p.trees[PH.asel];if(t){delete t.phh;phDraw();phBar();save();toast('Perspektiva bo\u2018yicha qayta hisoblandi')}};
 function shSync(){const sh=shP();$('#shOn').checked=sh.on;$('#shDir').value=sh.dir;$('#shLen').value=sh.len;$('#shOp').value=sh.op;$('#shBl').value=sh.bl}
 $('#shBtn').onclick=()=>{const b=$('#shBox');b.hidden=!b.hidden;if(!b.hidden)shSync()};
 ['shDir','shLen','shOp','shBl'].forEach(id=>{$('#'+id).oninput=e=>{shP()[{shDir:'dir',shLen:'len',shOp:'op',shBl:'bl'}[id]]=+e.target.value;phDraw()};$('#'+id).onchange=()=>save()});
@@ -600,15 +606,15 @@ $('#shOn').onchange=e=>{shP().on=e.target.checked;save();phDraw()};
 $('#zIn').onclick=()=>phZoom(1.5);$('#zOut').onclick=()=>phZoom(1/1.5);$('#zFit').onclick=()=>{PH.z={k:1,cx:null,cy:null};phDraw()};$('#calBtn').onclick=calStart;
 
 /* ---------- photo montage ---------- */
-const PH={pick:null,sel:-1,asel:-1,asp:{},z:{k:1,cx:null,cy:null}};let PG=null;const PHP=new Map();
+const PH={pick:null,sel:-1,asel:-1,asp:{},ok:{},z:{k:1,cx:null,cy:null}};let PG=null;const PHP=new Map();
 const phP=()=>{const p=P();if(!p.mont)p.mont=[];return p};
-function phAsp(id){if(PH.asp[id])return PH.asp[id];PH.asp[id]=1;const im=new Image();im.onload=()=>{PH.asp[id]=(im.naturalWidth/im.naturalHeight)||1;phDraw()};im.src='/_blob/'+encodeURIComponent(id);return 1}
+function phAsp(id){if(PH.asp[id])return PH.asp[id];PH.asp[id]=1;const im=new Image();im.onload=()=>{PH.asp[id]=(im.naturalWidth/im.naturalHeight)||1;PH.ok[id]=1;phDraw()};im.src='/_blob/'+encodeURIComponent(id);return 1}
 function phOpen(o){$('#ph').hidden=!o;PH.z={k:1,cx:null,cy:null};if(!o&&CAL.on)calEnd();if(o){PH.sel=-1;PH.asel=-1;phBar();phDraw()}else{render();panel()}}
 function phSmeta(){const g={};phAll().map(o=>o.k==='a'?{pid:P().trees[o.i].pid}:phP().mont[o.i]).forEach(m=>{const cp=catById(m.pid);if(!cp)return;g[m.pid]=g[m.pid]||{name:cp.name,size:cp.size||'',price:+cp.price||0,n:0};g[m.pid].n++});const rows=Object.values(g);return{rows,n:rows.reduce((a,r)=>a+r.n,0),total:rows.reduce((a,r)=>a+r.n*r.price,0)}}
 function phBar(){const p=phP(),cp=catById(PH.pick),sm=phSmeta(),at=PH.asel>=0?p.trees[PH.asel]:null,m=p.mont[PH.sel]||at;$('#calBtn').textContent=p.cal?'Qayta bog\u2018lash':'Chizmaga bog\u2018lash';
  $('#phPick').innerHTML=cp?`<img src="/_blob/${encodeURIComponent(cp.img_side)}" alt=""><span><b>${esc(cp.name)}</b><small>${esc(cp.size||'')}${cp.price?' · '+esc(money(cp.price)):''} · Katalog ▾</small></span>`:'<i></i><span><b>Katalog</b><small>O‘simlik tanlash ▾</small></span>';
  $('#phSm').innerHTML=`<b>${sm.n} ta</b><small>${esc(money(sm.total))}</small>`;
- $('#phSelCtl').hidden=!m;$('#phFwd').hidden=$('#phBack').hidden=!!at;$('#phFwd').disabled=!m||PH.sel>=p.mont.length-1;$('#phBack').disabled=!m||PH.sel<=0;
+ $('#phSelCtl').hidden=!m;if(m){const cur=at?(at.phh||0):m.h;$('#phSz').value=Math.round(cur*200)/2;$('#phSzA').hidden=!at}$('#phFwd').hidden=$('#phBack').hidden=!!at;$('#phFwd').disabled=!m||PH.sel>=p.mont.length-1;$('#phBack').disabled=!m||PH.sel<=0;
  $('#phInfo').textContent=!p.photo?'Avval rasm oling':at?'Chizma bilan bog\u2018langan: sursangiz chizmada ham suriladi':m?'Suring, ikki barmoq bilan kattalashtiring':p.cal&&!PH.pick?'Chizmadagi daraxtlar o\u2018zi chiqadi. Qo\u2018shimcha: «Katalog»dan tanlang':cp?'Rasmning kerakli joyiga bosing':'«Katalog»dan o‘simlik tanlang'}
 const shP=()=>{const p=phP();if(!p.shadow)p.shadow={on:true,dir:45,len:40,op:40,bl:30};return p.shadow};
 function phContent(ex){const p=phP(),W=p.photo.w,H=p.photo.h,sh=shP(),url=id=>ex?(IMGC[id]||''):'/_blob/'+encodeURIComponent(id);
@@ -630,21 +636,21 @@ function phZoom(f,sp){const p=phP();if(!p.photo)return;const E=$('#phSvg'),r=E.g
  PH.z.k=(PH.z.k||1)*f;phView();const b=toP();PH.z.cx+=a.x-b.x;PH.z.cy+=a.y-b.y;phView();phDraw()}
 function phLoad(f){if(!f)return;const url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-  const p=phP();p.photo={src:c.toDataURL('image/jpeg',.82),w,h};PH.z={k:1,cx:null,cy:null};if(p.cal){p.cal=null;toast('Yangi rasm: chizmaga qayta bog\u2018lang')}URL.revokeObjectURL(url);save();phBar();phDraw();if(!PH.pick)setTimeout(()=>pkOpen('side',phPicked),300)};
+  const p=phP();p.photo={src:c.toDataURL('image/jpeg',.82),w,h};PH.z={k:1,cx:null,cy:null};if(p.cal){p.cal=null;p.trees.forEach(t=>{delete t.phh});toast('Yangi rasm: chizmaga qayta bog\u2018lang')}URL.revokeObjectURL(url);save();phBar();phDraw();if(!PH.pick)setTimeout(()=>pkOpen('side',phPicked),300)};
  im.onerror=()=>toast('Rasmni ochib bo‘lmadi');im.src=url}
 function phPicked(k){PH.pick=k;PH.sel=-1;phBar();phDraw();toast('Endi rasmning kerakli joyiga bosing')}
 const phPt=e=>{const E=$('#phSvg'),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(E.getScreenCTM().inverse()),p=phP();return[q.x/p.photo.w,q.y/p.photo.h]};
 const pdist=()=>{const[a,b]=[...PHP.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
 $('#phSvg').addEventListener('pointerdown',e=>{const p=phP();if(!p.photo)return;if(CAL.on){const n=CAL.pts.length;if(n&&!CAL.pts[n-1].w){toast('Endi pastdagi chizmada shu nuqtani bosing');return}if(n<4){CAL.pts.push({ph:phPt(e)});calDraw();phDraw()}return}
  try{$('#phSvg').setPointerCapture(e.pointerId)}catch(_){}PHP.set(e.pointerId,[e.clientX,e.clientY]);
- if(PHP.size===2){const at=PH.asel>=0?p.trees[PH.asel]:null,m=p.mont[PH.sel];if(at||m){PG=at?{pinch:1,t:at,d0:pdist(),h0:at.phs||1}:{pinch:1,m,d0:pdist(),h0:m.h};return}const[A,B]=[...PHP.values()];PG={zoom:1,d0:pdist(),last:pdist(),mid:[(A[0]+B[0])/2,(A[1]+B[1])/2]};return}
+ if(PHP.size===2){const at=PH.asel>=0?p.trees[PH.asel]:null,m=p.mont[PH.sel];if(at||m){PG=at?{pinch:1,t:at,d0:pdist(),h0:at.phh||.3}:{pinch:1,m,d0:pdist(),h0:m.h};return}const[A,B]=[...PHP.values()];PG={zoom:1,d0:pdist(),last:pdist(),mid:[(A[0]+B[0])/2,(A[1]+B[1])/2]};return}
  const q=phPt(e),ga=e.target.closest('g[data-a]'),g=e.target.closest('g[data-m]');
  if(ga){PH.asel=+ga.dataset.a;PH.sel=-1;const t=p.trees[PH.asel],c=hp(p.cal.h,[t.x/1000,t.y/1000])||q;PG={a:t,dx:c[0]-q[0],dy:c[1]-q[1]};phBar();phDraw();return}
  if(g){PH.asel=-1;PH.sel=+g.dataset.m;const m=p.mont[PH.sel];PG={m,dx:m.x-q[0],dy:m.y-q[1]};phBar();phDraw();return}PG={place:q,s:[e.clientX,e.clientY]}});
 $('#phSvg').addEventListener('pointermove',e=>{if(PHP.has(e.pointerId))PHP.set(e.pointerId,[e.clientX,e.clientY]);if(!PG)return;
  if(PG.zoom){if(PHP.size<2)return;const d=pdist(),[A,B]=[...PHP.values()];phZoom(d/PG.last,[(A[0]+B[0])/2,(A[1]+B[1])/2]);PG.last=d;return}
  if(PG.place&&PHP.size===1){const dx=e.clientX-PG.s[0],dy=e.clientY-PG.s[1];if(PG.pan||Math.hypot(dx,dy)>10){PG.pan=true;const a=$('#phSvg').getScreenCTM().a,l=PG.l||PG.s;PH.z.cx-=(e.clientX-l[0])/a;PH.z.cy-=(e.clientY-l[1])/a;PG.l=[e.clientX,e.clientY];phView()}return}
- if(PG.pinch){if(PHP.size<2)return;const f=pdist()/PG.d0;if(PG.t)PG.t.phs=Math.max(.2,Math.min(5,PG.h0*f));else PG.m.h=Math.max(.02,Math.min(1.6,PG.h0*f));phDraw();return}
+ if(PG.pinch){if(PHP.size<2)return;const f=pdist()/PG.d0;if(PG.t)PG.t.phh=Math.max(.02,Math.min(1.6,PG.h0*f));else PG.m.h=Math.max(.02,Math.min(1.6,PG.h0*f));phDraw();return}
  if(PG.a&&PHP.size===1){const q=phPt(e),w=hp(phP().cal.hi,[q[0]+PG.dx,q[1]+PG.dy]);if(w){PG.a.x=Math.round(w[0]*100)*10;PG.a.y=Math.round(w[1]*100)*10;phDraw()}return}
  if(PG.m&&PHP.size===1){const q=phPt(e);PG.m.x=q[0]+PG.dx;PG.m.y=q[1]+PG.dy;phDraw()}});
 function phUp(e){const p=phP(),had=PHP.size;PHP.delete(e.pointerId);if(!PG)return;
