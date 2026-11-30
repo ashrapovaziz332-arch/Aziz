@@ -368,6 +368,10 @@ function dim(A,B,dd,n,txt){const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<26)retur
 function label(a,b,dd,txt,cls){let ang=Math.atan2(dd[1],dd[0])*180/Math.PI;if(ang>89.5)ang-=180;else if(ang<=-90.5)ang+=180;
  const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];return`<text class="${cls}" x="${f1(m[0])}" y="${f1(m[1])}" transform="rotate(${ang.toFixed(1)} ${f1(m[0])} ${f1(m[1])})">${txt}</text>`}
 function tie(A,B,txt){const L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<4)return'';const dd=[(B[0]-A[0])/L,(B[1]-A[1])/L];return ln(A,B,'tie')+(L>30?label(A,B,dd,txt,'tdt'):'')}
+function rayHit(p0,d){const pl=plot();if(!pl)return null;let best=null;segs(pl).forEach(([a,b])=>{
+ if(d[1]===0){if((a[1]-p0[1])*(b[1]-p0[1])>0||a[1]===b[1])return;const x=a[0]+(p0[1]-a[1])*(b[0]-a[0])/(b[1]-a[1]),t=(x-p0[0])*d[0];if(t>=-1&&(best===null||t<best))best=Math.max(0,t)}
+ else{if((a[0]-p0[0])*(b[0]-p0[0])>0||a[0]===b[0])return;const y=a[1]+(p0[0]-a[0])*(b[1]-a[1])/(b[0]-a[0]),t=(y-p0[1])*d[1];if(t>=-1&&(best===null||t<best))best=Math.max(0,t)}});return best}
+function ties4(X,l,r,t,b){const cx=(l+r)/2,cy=(t+b)/2;let o='';[[[l,cy],[-1,0]],[[r,cy],[1,0]],[[cx,t],[0,-1]],[[cx,b],[0,1]]].forEach(([p0,d])=>{const h=rayHit(p0,d);if(h===null)return;o+=tie(X(p0),X([p0[0]+d[0]*h,p0[1]+d[1]*h]),fmt(h))});return o}
 function scallop(c,r){const n=Math.max(7,Math.min(16,Math.round(r/5))),pts=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;pts.push([c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r])}
  let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;for(let i=1;i<=n;i++){const a=(i-.5)/n*Math.PI*2;d+=`Q${f1(c[0]+Math.cos(a)*r*1.16)} ${f1(c[1]+Math.sin(a)*r*1.16)} ${f1(pts[i][0])} ${f1(pts[i][1])}`}return d+'Z'}
 
@@ -387,13 +391,13 @@ function scene(v,W,H,o){
   const b=bbox(sp);
   if(sh.kind==='plot'){if(o.ui)lb+=`<text class="pn" x="${f1(b[0]+10)}" y="${f1(b[1]+22)}">${esc(sh.name)} · ${sotix(area(sh))} sotix</text>`}
   else if(b[2]-b[0]>46&&b[3]-b[1]>24){const c=X(centroid(sh.pts));lb+=`<text class="rn" x="${f1(c[0])}" y="${f1(c[1]+(b[3]-b[1]>46?-3:5))}">${esc(sh.name)}</text>`;if(b[3]-b[1]>46)lb+=`<text class="ra" x="${f1(c[0])}" y="${f1(c[1]+(o.ui?15:21))}">${m2(area(sh))} m²</text>`}
-  if(i===ss&&sh.kind!=='plot'&&plot()){const wb=bbox(sh.pts);ui+=tie(X([ox,wb[1]]),X([wb[0],wb[1]]),fmt(wb[0]-ox))+tie(X([wb[0],oy]),X([wb[0],wb[1]]),fmt(wb[1]-oy))}
+  if(i===ss&&sh.kind!=='plot'&&plot()){const wb=bbox(sh.pts);ui+=ties4(X,wb[0],wb[2],wb[1],wb[3])}
   if(i===ss&&(!sh.rect||sh.kind==='plot'))sp.forEach((q,j)=>ui+=`<circle class="hd${sel.t==='pt'&&sel.i===j?' sel':''}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${sel.t==='pt'&&sel.i===j?8:6}"/>`);
  });
  p.trees.forEach((t,i)=>{const c=X([t.x,t.y]),r=Math.max(3,treeD(t)/2*k),on=sel&&sel.t==='tree'&&sel.n===i;
   const cp=t.pid&&catById(t.pid),ih=cp&&cp.img_top?(o.img?o.img(cp.img_top):'/_blob/'+encodeURIComponent(cp.img_top)):null;
   tr+=ih?`<image href="${esc(ih)}" x="${f1(c[0]-r)}" y="${f1(c[1]-r)}" width="${f1(2*r)}" height="${f1(2*r)}"/>`:`<path class="${t.kind}" d="${scallop(c,r)}"/><circle class="trunk" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${Math.min(3.5,Math.max(1.5,r/6)).toFixed(1)}"/>`;
-  if(on){ui+=`<circle class="tsel" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r*1.16+4)}"/>`;if(plot())ui+=tie(X([ox,t.y]),c,fmt(t.x-ox))+tie(X([t.x,oy]),c,fmt(t.y-oy))}
+  if(on){ui+=`<circle class="tsel" cx="${f1(c[0])}" cy="${f1(c[1])}" r="${f1(r*1.16+4)}"/>`;if(plot())ui+=ties4(X,t.x,t.x,t.y,t.y)}
   if(r>14||on)lb+=`<text class="tn" x="${f1(c[0])}" y="${f1(c[1]+r*1.16+14)}">${esc(t.name)}</text>`});
  p.notes.forEach((nt,i)=>{const q=X([nt.x,nt.y]),c=sel&&sel.t==='note'&&sel.n===i?' on2':'';lb+=`<circle class="nm" cx="${f1(q[0])}" cy="${f1(q[1])}" r="3.5"/><text class="nt${c}" x="${f1(q[0]+8)}" y="${f1(q[1])}">${esc(nt.t)}</text>`});
  if(o.ui&&S.drawing){const ps=S.drawing.pts,sp=ps.map(X);
@@ -496,10 +500,11 @@ $('#wClose').onclick=finish;
 $('#wCancel').onclick=()=>{S.drawing=null;wizUpdate();fit()};
 
 /* ---------- categories ---------- */
-const CATS=[['all','Hammasi'],['conifer','Igna bargli'],['decid','Barg to\u2018kuvchi'],['shrub','Butalar']];
+const CATS=[['all','Hammasi'],['conifer','Igna bargli'],['ever','Doim yashil'],['decid','Barg to\u2018kuvchi'],['shrub','Butalar']];
 function catOf(p){if(!p)return'decid';if(p.cat)return p.cat;const t=[p.name,p.latin,p.sub,(p.tags||[]).join(' ')].join(' ').toLowerCase();
- if(/archa|kedr|tuya|туя|ель|сосна|qarag|pixta|sosna|kiparis|juniper|thuja|pinus|picea|abies|cedrus|taxus|chamaecyparis|cupress|larix|tilog|igna/.test(t))return'conifer';
- if(/buta|atirgul|rosa\b|buxus|spir|gortenz|hortenz|hydrangea|lavand|barbaris|berberis|kizilnik|cotoneaster|forsit|forsyth|siren|syringa|viburnum|kalina|jasmin|chubushnik|philadelph|weigel|deyts|deutzia|euonymus|potentilla|lonicera/.test(t))return'shrub';return'decid'}
+ if(/archa|arça|kedr|tuya|туя|ель|сосна|qarag|qarağ|pixta|sosna|kiparis|juniper|thuja|pinus|picea|abies|cedrus|taxus|chamaecyparis|cupress|larix|tilog|igna/.test(t))return'conifer';
+ if(/buta|atirgul|rosa\b|buxus|spir|gortenz|hortenz|hydrangea|lavand|barbaris|berberis|kizilnik|cotoneaster|forsit|forsyth|siren|syringa|viburnum|kalina|jasmin|chubushnik|philadelph|weigel|deyts|deutzia|euonymus|potentilla|lonicera/.test(t))return'shrub';
+ if(/doimiy_ya|doim ya|doimiy ya|zaytun|olea|grandiflora|ilex|iliks|fotiniya|photinia|laurus|lavr|laurocerasus|beresklet/.test(t))return'ever';return'decid'}
 const chipsHTML=cur=>CATS.map(([k,t])=>`<button class="chip2${k===cur?' on':''}" data-cat="${k}">${t}</button>`).join('');
 
 /* ---------- place trees mode ---------- */
